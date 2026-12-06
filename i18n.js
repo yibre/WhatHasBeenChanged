@@ -27,7 +27,8 @@ const STRINGS = {
     chk_ignore_space: "공백 무시",
     btn_run: "변경점 비교",
 
-    hint_default: "파일은 이 브라우저 안에서만 열리고, 어디로도 전송되지 않습니다. 사이트 방문 수만 익명으로 집계합니다.",
+    hint_default: "파일은 이 브라우저 안에서만 열리고, 어디로도 전송되지 않습니다. 방문 수 집계와 광고 표시를 위해 쿠키 등이 사용될 수 있습니다.",
+    footer_privacy: "개인정보처리방침",
 
     tab_grid: "표로 보기",
     tab_list: "변경 목록",
@@ -138,7 +139,8 @@ const STRINGS = {
     chk_ignore_space: "Ignore whitespace",
     btn_run: "Compare",
 
-    hint_default: "Files are opened only inside this browser and are never sent anywhere. We only count site visits anonymously.",
+    hint_default: "Files are opened only inside this browser and are never sent anywhere. The site counts visits and shows ads, which may use cookies.",
+    footer_privacy: "Privacy Policy",
 
     tab_grid: "Grid view",
     tab_list: "Change list",
@@ -249,7 +251,8 @@ const STRINGS = {
     chk_ignore_space: "忽略空格",
     btn_run: "比较",
 
-    hint_default: "文件只会在此浏览器中打开，不会上传到任何地方。本站仅匿名统计访问次数。",
+    hint_default: "文件只会在此浏览器中打开，不会上传到任何地方。本站会统计访问次数并展示广告，可能会使用 Cookie。",
+    footer_privacy: "隐私政策",
 
     tab_grid: "表格视图",
     tab_list: "更改列表",
@@ -360,7 +363,8 @@ const STRINGS = {
     chk_ignore_space: "Ignorar espacios",
     btn_run: "Comparar",
 
-    hint_default: "Los archivos solo se abren dentro de este navegador y nunca se envían a ningún lugar. Solo contamos las visitas al sitio de forma anónima.",
+    hint_default: "Los archivos solo se abren dentro de este navegador y nunca se envían a ningún lugar. El sitio cuenta las visitas y muestra anuncios, que pueden usar cookies.",
+    footer_privacy: "Política de privacidad",
 
     tab_grid: "Vista de tabla",
     tab_list: "Lista de cambios",
