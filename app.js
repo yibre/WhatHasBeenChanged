@@ -389,6 +389,8 @@ document.querySelectorAll(".apptab").forEach((tab) =>
     $("#appExcel").hidden = tab.dataset.app !== "excel";
     $("#appWord").hidden = tab.dataset.app !== "word";
   }));
+// 사용법 페이지에서 index.html#word 로 들어오면 워드 탭을 바로 연다.
+if (location.hash === "#word") document.querySelector('.apptab[data-app="word"]').click();
 
 /* ── 시작 ─────────────────────────────────── */
 applyStaticI18n();

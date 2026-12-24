@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>워드 두 문서 비교하는 법 · How to Compare Two Word Documents — Word Diff Tracker</title>
+<meta name="description" content="워드 변경점 추적기로 두 워드 문서에서 추가·삭제·수정된 문단과 단어를 찾는 방법. · How to find added, deleted and changed paragraphs and words between two Word documents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script data-goatcounter="https://whathaschanged.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5276190774553368"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="bar">
+  <h1><a href="./" class="home-link">엑셀 변경점 추적기 · Excel Diff Tracker</a></h1>
+  <nav class="site-nav">
+    <a href="excel-guide.html">엑셀 사용법 · Excel guide</a>
+    <a href="word-guide.html" aria-current="page">워드 사용법 · Word guide</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
+</header>
+
+<main class="policy">
+  <article lang="ko">
+    <h2>워드 두 문서 비교하는 법</h2>
+    <p>계약서, 보고서, 제안서의 수정본을 받았는데 무엇이 바뀌었는지 표시가 없다면, 두 문서를 나란히 놓고 한 줄씩 읽어야 합니다. 워드 변경점 추적기는 두 문서를 넣으면 추가·삭제·수정된 문단을 찾고, 수정된 문단 안에서는 어떤 단어가 지워지고 들어갔는지까지 표시해 줍니다. 문서는 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.</p>
+
+    <h3>1. 문서 두 개 넣기</h3>
+    <p><a href="./#word">메인 페이지</a>에서 <b>Word Diff Tracker</b> 탭을 누르세요. 왼쪽 칸에 <b>이전 버전</b>, 오른쪽 칸에 <b>이후 버전</b> 문서를 끌어다 놓거나 칸을 눌러 선택합니다. 순서가 바뀌었다면 <b>위치 바꾸기</b>를 누르면 됩니다.</p>
+    <p>읽을 수 있는 형식은 <code>.docx</code>, <code>.docm</code>, <code>.dotx</code>입니다. 예전 <code>.doc</code> 문서는 워드에서 <code>.docx</code>로 저장한 뒤 넣어 주세요.</p>
+
+    <h3>2. 옵션 고르기</h3>
+    <ul>
+      <li><b>대소문자 무시</b>: 영문의 대소문자만 바뀐 것은 변경으로 보지 않습니다.</li>
+      <li><b>공백 무시</b>: 문단 안의 공백을 모두 지우고 비교합니다. 띄어쓰기만 고친 문단을 무시하고 싶을 때 켜세요. 이 옵션을 끄더라도 문단 앞뒤의 공백은 원래 무시합니다.</li>
+    </ul>
+    <p>옵션을 정한 뒤 <b>변경점 비교</b>를 누르세요.</p>
+
+    <h3>3. 결과 읽기</h3>
+    <p>맨 위에 추가·삭제·수정된 문단 수와 추가·삭제된 단어 수가 요약됩니다. <b>문서 보기</b>에서는 문서를 위에서부터 읽듯이 보여 주면서 변경된 곳을 표시합니다.</p>
+    <div class="sample" aria-label="결과 예시">
+      <div class="viewport docview">
+        <p class="wp mod">이번 분기 매출은 전년 대비 <del>12%</del><ins>15%</ins> 증가했습니다.</p>
+        <p class="wp">신규 고객 유치가 활발했습니다.</p>
+        <p class="wp add">비용 절감 노력도 성과를 거뒀습니다.</p>
+      </div>
+    </div>
+    <ul>
+      <li><b>초록색 문단</b>은 새로 추가된 문단, <b>빨간색 문단</b>은 삭제된 문단, <b>노란색 문단</b>은 내용이 바뀐 문단입니다.</li>
+      <li>바뀐 문단 안에서는 지워진 단어에 취소선이, 새로 들어간 단어에 밑줄 강조가 붙습니다. 문단 전체를 다시 읽지 않아도 바뀐 단어만 바로 보입니다.</li>
+      <li>표는 행 단위로 비교합니다. 표의 한 행은 "표" 표시와 함께 셀 내용을 <code>|</code>로 이어서 보여 줍니다.</li>
+      <li>문단이 400개를 넘는 긴 문서는 바뀐 곳과 그 앞뒤 3개 문단만 보여 주고, 바뀌지 않은 부분은 "동일한 N개 단락 접힘"으로 줄여 보여 줍니다.</li>
+    </ul>
+    <p><b>변경 목록</b> 탭은 바뀐 문단만 모아 보여 줍니다. 검색창에 단어를 입력하면 해당 변경만 걸러 볼 수 있습니다. 결과 전체는 <b>JSON 저장</b> 버튼으로 내려받을 수 있습니다.</p>
+
+    <h3>워드의 "문서 비교" 기능과 무엇이 다른가요?</h3>
+    <p>워드에도 검토 → 비교 기능이 있지만, 데스크톱 워드가 있어야 하고 서식 변경까지 한꺼번에 표시돼 내용 변경만 보기 어려울 때가 있습니다. 이 도구는 설치 없이 브라우저만 있으면 되고, 글자 내용의 변경에만 집중해서 보여 줍니다. 회사 노트북처럼 프로그램을 설치하기 어려운 환경이나, 맥·크롬북에서 빠르게 확인할 때 유용합니다.</p>
+
+    <h3>알아 두면 좋은 한계</h3>
+    <ul>
+      <li>본문의 글자만 비교합니다. 글꼴, 색, 굵기 같은 서식과 이미지, 도형은 비교하지 않습니다.</li>
+      <li>머리글·바닥글, 각주·미주, 메모는 비교 대상에 포함되지 않습니다.</li>
+      <li>"변경 내용 추적"이 켜진 채 아직 수락·거부하지 않은 수정이 남아 있으면 결과가 기대와 다를 수 있습니다. 워드에서 변경 내용을 모두 수락하거나 거부한 뒤 저장해서 비교하는 것을 권장합니다.</li>
+      <li>브라우저를 보호하기 위해 문서당 문단과 표 행을 합쳐 2만 개까지만 비교합니다.</li>
+    </ul>
+    <p>더 궁금한 점은 <a href="faq.html">자주 묻는 질문</a>을 참고하세요.</p>
+  </article>
+
+  <hr>
+
+  <article lang="en">
+    <h2>How to compare two Word documents</h2>
+    <p>When you get a revised contract, report or proposal with no markup, the only way to see what changed is to read both versions side by side. Word Diff Tracker takes two documents, finds added, deleted and modified paragraphs, and inside each modified paragraph shows exactly which words were removed or inserted. Documents are processed entirely inside your browser and are never sent to a server.</p>
+
+    <h3>1. Add the two documents</h3>
+    <p>On the <a href="./#word">main page</a>, open the <b>Word Diff Tracker</b> tab. Drop the <b>before</b> document on the left and the <b>after</b> document on the right, or click a box to pick a file. Press <b>Swap</b> if they are in the wrong order.</p>
+    <p>Supported formats are <code>.docx</code>, <code>.docm</code> and <code>.dotx</code>. For an old <code>.doc</code> file, save it as <code>.docx</code> in Word first.</p>
+
+    <h3>2. Choose options</h3>
+    <ul>
+      <li><b>Ignore case</b>: changes in letter case alone are not counted.</li>
+      <li><b>Ignore whitespace</b>: removes every space inside a paragraph before comparing, so spacing-only edits are ignored. Leading and trailing spaces are always ignored, even with this off.</li>
+    </ul>
+    <p>Then press <b>Compare</b>.</p>
+
+    <h3>3. Read the result</h3>
+    <p>A summary at the top counts added, deleted and modified paragraphs, plus added and deleted words. The <b>Document view</b> reads top to bottom like the document itself, with changes highlighted.</p>
+    <div class="sample" aria-label="Example result">
+      <div class="viewport docview">
+        <p class="wp mod">Revenue this quarter grew <del>12%</del><ins>15%</ins> year over year.</p>
+        <p class="wp">New customer acquisition remained strong.</p>
+        <p class="wp add">Cost-cutting efforts also paid off.</p>
+      </div>
+    </div>
+    <ul>
+      <li><b>Green paragraphs</b> were added, <b>red paragraphs</b> were deleted, and <b>yellow paragraphs</b> were modified.</li>
+      <li>Inside a modified paragraph, removed words are struck through and inserted words are highlighted, so you can spot the edit without rereading the whole paragraph.</li>
+      <li>Tables are compared row by row. Each table row is labeled "Table" and shows its cells joined with <code>|</code>.</li>
+      <li>For long documents with more than 400 paragraphs, only the changes and three paragraphs around each are shown; unchanged stretches are collapsed into a single "N unchanged paragraphs collapsed" line.</li>
+    </ul>
+    <p>The <b>Change list</b> tab collects only the changed paragraphs; type in the search box to filter by word. Use <b>Download JSON</b> to save the full result.</p>
+
+    <h3>How is this different from Word's built-in Compare?</h3>
+    <p>Word has Review → Compare, but it requires desktop Word and often mixes formatting changes in with text changes, making content edits harder to see. This tool needs nothing but a browser and focuses on changes to the text itself. It's useful on locked-down work laptops where you can't install software, or for a quick check on a Mac or Chromebook.</p>
+
+    <h3>Limitations</h3>
+    <ul>
+      <li>Only body text is compared. Formatting such as fonts, colors and bold, as well as images and shapes, is not.</li>
+      <li>Headers and footers, footnotes and endnotes, and comments are not included.</li>
+      <li>If Track Changes is on and some revisions haven't been accepted or rejected yet, the result may not be what you expect. We recommend accepting or rejecting all changes in Word and saving before comparing.</li>
+      <li>To keep the browser responsive, up to 20,000 paragraphs and table rows per document are compared.</li>
+    </ul>
+    <p>More questions? See the <a href="faq.html">FAQ</a>.</p>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <a href="privacy.html">개인정보처리방침 · Privacy Policy</a>
+</footer>
+
+</body>
+</html>

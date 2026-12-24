@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자주 묻는 질문 · FAQ — Excel Diff Tracker</title>
+<meta name="description" content="엑셀·워드 변경점 추적기에 대해 자주 묻는 질문: 파일 보안, 지원 형식, 암호 걸린 파일, 수식 비교, 한계. · Frequently asked questions about Excel & Word Diff Tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script data-goatcounter="https://whathaschanged.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5276190774553368"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="bar">
+  <h1><a href="./" class="home-link">엑셀 변경점 추적기 · Excel Diff Tracker</a></h1>
+  <nav class="site-nav">
+    <a href="excel-guide.html">엑셀 사용법 · Excel guide</a>
+    <a href="word-guide.html">워드 사용법 · Word guide</a>
+    <a href="faq.html" aria-current="page">FAQ</a>
+  </nav>
+</header>
+
+<main class="policy">
+  <article lang="ko">
+    <h2>자주 묻는 질문</h2>
+
+    <h3>파일이 정말 서버로 전송되지 않나요?</h3>
+    <p>네. 이 사이트에는 파일을 받는 서버가 아예 없습니다. 파일을 넣으면 브라우저가 파일을 읽어서, 같은 브라우저 안의 백그라운드 작업(Web Worker)에 넘깁니다. 거기서 WebAssembly로 동작하는 파이썬(Pyodide)이 비교를 수행하고, 결과만 화면에 그립니다. 브라우저 개발자 도구(F12)의 네트워크 탭을 열어 두고 비교해 보면 파일이 어디로도 올라가지 않는 것을 직접 확인할 수 있습니다. 화면 상단의 준비 표시가 초록색이 된 뒤에는 인터넷 연결을 끊어도 비교할 수 있습니다.</p>
+
+    <h3>무료인가요? 회원가입이 필요한가요?</h3>
+    <p>무료이고 회원가입도 필요 없습니다. 비교 횟수 제한도 없습니다. 소스 코드는 <a href="https://github.com/yibre/WhatHasBeenChanged" rel="noopener">GitHub</a>에 공개되어 있습니다.</p>
+
+    <h3>어떤 파일을 비교할 수 있나요?</h3>
+    <p>엑셀은 <code>.xlsx</code>, <code>.xlsm</code>, <code>.xltx</code>, 워드는 <code>.docx</code>, <code>.docm</code>, <code>.dotx</code>를 비교할 수 있습니다. 예전 형식인 <code>.xls</code>, <code>.doc</code>는 엑셀이나 워드에서 새 형식으로 한 번 저장한 뒤 넣어 주세요. 엑셀 파일과 워드 파일을 서로 비교할 수는 없습니다.</p>
+
+    <h3>"암호가 걸려 있거나 DRM으로 보호되어 있다"는 메시지가 떠요.</h3>
+    <p>암호를 걸었거나 회사 보안 프로그램(DRM, 정보 권한 관리)이 적용된 파일은 내용이 암호화되어 있어서 브라우저에서 열 수 없습니다. 엑셀은 <b>파일 → 정보 → 통합 문서 보호</b>, 워드는 <b>파일 → 정보 → 문서 보호</b>에서 암호나 액세스 제한을 해제한 뒤 다시 저장해서 넣어 주세요. 회사에서 배포한 보안 문서라면 관리자에게 해제를 요청해야 할 수 있습니다.</p>
+
+    <h3>중간에 행을 하나 넣었는데, 그 아래가 전부 바뀐 걸로 나오지 않나요?</h3>
+    <p>나오지 않습니다. 같은 위치의 셀끼리 비교하는 방식이 아니라, 행과 열을 내용으로 짝지어 비교하기 때문입니다. 행을 끼워 넣거나 지워도 그 한 줄만 추가·삭제로 표시됩니다. 열을 옮긴 경우에도 "이전 C열 → 이후 B열"처럼 이동으로 인식합니다. 자세한 원리는 <a href="excel-guide.html">엑셀 사용법</a>에 있습니다.</p>
+
+    <h3>"계산된 값"과 "수식" 비교는 어떻게 다른가요?</h3>
+    <p><b>계산된 값</b>은 셀에 보이는 결과를, <b>수식</b>은 <code>=SUM(B2:B9)</code> 같은 수식 텍스트를 비교합니다. 예를 들어 단가 하나를 고치면, 계산된 값 기준에서는 단가 셀과 그 단가를 참조하는 합계 셀이 모두 바뀐 것으로 나옵니다. 수식 기준에서는 직접 고친 단가 셀만 나옵니다. 누가 무엇을 직접 고쳤는지 보려면 수식, 최종 숫자가 어떻게 달라졌는지 보려면 계산된 값을 쓰세요.</p>
+
+    <h3>값은 그대로인데 바뀐 걸로 나오거나, 수식 셀의 값이 비어 있어요.</h3>
+    <p>계산된 값 기준 비교는 엑셀이 파일을 저장할 때 함께 저장해 둔 계산 결과를 읽습니다. 엑셀로 열어 본 적 없이 다른 프로그램이 만든 파일에는 이 결과가 없을 수 있고, 그때는 수식 텍스트로 대신 비교합니다. 두 파일을 엑셀에서 한 번씩 열어 저장한 뒤 비교하면 정확해집니다. 띄어쓰기나 대소문자만 다른 경우라면 <b>공백 무시</b>, <b>대소문자 무시</b> 옵션을 켜 보세요.</p>
+
+    <h3>글꼴, 색, 서식이 바뀐 것도 잡아내나요?</h3>
+    <p>아니요. 엑셀은 값과 수식, 워드는 본문 글자만 비교합니다. 글꼴, 색, 굵기, 셀 병합, 조건부 서식, 차트, 이미지 변경은 표시하지 않습니다. 워드의 머리글·바닥글, 각주, 메모도 비교 대상이 아닙니다.</p>
+
+    <h3>시트 이름만 바꿨는데 시트가 삭제되고 새로 생긴 걸로 나와요.</h3>
+    <p>시트는 이름으로 짝짓기 때문입니다. 시트 이름을 바꾼 경우에는 비교하기 전에 두 파일의 시트 이름을 맞춰 주세요.</p>
+
+    <h3>워드의 "변경 내용 추적"이 켜진 문서도 비교할 수 있나요?</h3>
+    <p>비교는 되지만, 아직 수락·거부하지 않은 수정이 남아 있으면 결과가 기대와 다를 수 있습니다. 워드의 <b>검토</b> 탭에서 변경 내용을 모두 수락하거나 거부하고 저장한 뒤 비교하는 것을 권장합니다.</p>
+
+    <h3>아주 큰 파일도 되나요?</h3>
+    <p>브라우저가 멈추지 않도록 엑셀은 시트당 3만 행·2천 열, 워드는 문서당 문단과 표 행을 합쳐 2만 개까지 비교합니다. 그보다 큰 파일은 <a href="https://github.com/yibre/WhatHasBeenChanged" rel="noopener">GitHub 저장소</a>의 파이썬 명령줄 도구(<code>diff_engine.py</code>)를 쓰면 컴퓨터에서 직접 비교할 수 있습니다.</p>
+
+    <h3>처음 들어가면 "파이썬 런타임 준비 중"이 한동안 떠요.</h3>
+    <p>비교 엔진은 브라우저 안에서 돌아가는 파이썬이라서, 처음 접속할 때 실행 환경을 내려받아 준비합니다. 보통 몇 초면 끝나고, 상단 표시가 초록색으로 바뀌면 사용할 수 있습니다. 인터넷이 느린 환경에서는 조금 더 걸릴 수 있습니다.</p>
+
+    <h3>비교 결과를 다른 사람과 공유하려면요?</h3>
+    <p>엑셀 비교 결과는 <b>엑셀 리포트 저장</b>을 누르면 요약, 변경 목록, 행·열 변경이 정리된 엑셀 파일로 받을 수 있습니다. 엑셀과 워드 모두 <b>JSON 저장</b>으로 결과 전체를 파일로 받을 수 있습니다. 결과는 서버에 저장되지 않으므로 공유용 링크는 따로 없습니다.</p>
+
+    <h3>오류를 발견했거나 기능을 제안하고 싶어요.</h3>
+    <p><a href="https://github.com/yibre/WhatHasBeenChanged/issues" rel="noopener">GitHub 이슈</a>에 남겨 주세요. 문제가 생긴 파일 자체는 올리지 마시고, 어떤 상황에서 어떤 결과가 나왔는지 알려 주시면 됩니다.</p>
+  </article>
+
+  <hr>
+
+  <article lang="en">
+    <h2>Frequently asked questions</h2>
+
+    <h3>Are my files really never uploaded?</h3>
+    <p>Yes. This site has no server that receives files at all. When you add a file, your browser reads it and hands it to a background task (a Web Worker) in the same browser. There, Python compiled to WebAssembly (Pyodide) runs the comparison, and only the result is drawn on screen. Open your browser's developer tools (F12), watch the Network tab while comparing, and you'll see the file goes nowhere. Once the status dot at the top turns green, you can even disconnect from the internet and keep comparing.</p>
+
+    <h3>Is it free? Do I need an account?</h3>
+    <p>It's free, needs no sign-up, and has no limit on comparisons. The source code is public on <a href="https://github.com/yibre/WhatHasBeenChanged" rel="noopener">GitHub</a>.</p>
+
+    <h3>Which files can I compare?</h3>
+    <p>Excel: <code>.xlsx</code>, <code>.xlsm</code>, <code>.xltx</code>. Word: <code>.docx</code>, <code>.docm</code>, <code>.dotx</code>. Save older <code>.xls</code> or <code>.doc</code> files in the newer format first. You can't compare an Excel file against a Word file.</p>
+
+    <h3>I get a message saying the file is password-protected or DRM-restricted.</h3>
+    <p>Files with a password or corporate DRM (Information Rights Management) are encrypted, so the browser can't open them. Remove the password or access restriction under <b>File → Info → Protect Workbook</b> in Excel or <b>File → Info → Protect Document</b> in Word, save, and try again. For DRM-labeled documents from your organization, you may need to ask your admin.</p>
+
+    <h3>If I insert one row, won't every row below it show as changed?</h3>
+    <p>No. Instead of comparing cells at the same position, the tool matches rows and columns by content. An inserted or deleted row shows up as just that one row. Moved columns are recognized too, e.g. "before column C → after column B". See the <a href="excel-guide.html">Excel guide</a> for how it works.</p>
+
+    <h3>What's the difference between "Calculated value" and "Formula"?</h3>
+    <p><b>Calculated value</b> compares what each cell displays; <b>Formula</b> compares formula text like <code>=SUM(B2:B9)</code>. Say you change one unit price: by calculated value, both the price cell and the total that references it show as changed. By formula, only the price cell you actually edited shows up. Use formula to see what someone edited directly, and calculated value to see how the final numbers moved.</p>
+
+    <h3>A value looks the same but is flagged, or a formula cell's value is empty.</h3>
+    <p>Comparing by calculated value reads the results Excel stores when it saves a file. Files produced by other software and never opened in Excel may not contain those results; in that case formula text is compared instead. Open and save both files in Excel once, then compare again. If the difference is only spacing or letter case, turn on <b>Ignore whitespace</b> or <b>Ignore case</b>.</p>
+
+    <h3>Does it detect font, color or formatting changes?</h3>
+    <p>No. For Excel it compares values and formulas; for Word, body text only. Fonts, colors, bold, merged cells, conditional formatting, charts and images are not compared. In Word, headers, footers, footnotes and comments are not included either.</p>
+
+    <h3>I only renamed a sheet, but it shows as deleted and added.</h3>
+    <p>Sheets are matched by name. If you renamed a sheet, make the names match in both files before comparing.</p>
+
+    <h3>Can I compare Word documents with Track Changes on?</h3>
+    <p>Yes, but if some revisions haven't been accepted or rejected, the result may not be what you expect. We recommend accepting or rejecting all changes on Word's <b>Review</b> tab and saving before comparing.</p>
+
+    <h3>Does it handle very large files?</h3>
+    <p>To keep the browser responsive, Excel comparison covers up to 30,000 rows and 2,000 columns per sheet, and Word comparison up to 20,000 paragraphs and table rows per document. For larger files, use the Python command-line tool (<code>diff_engine.py</code>) from the <a href="https://github.com/yibre/WhatHasBeenChanged" rel="noopener">GitHub repository</a> to compare on your own computer.</p>
+
+    <h3>"Preparing the Python runtime" stays on screen for a while on my first visit.</h3>
+    <p>The comparison engine is Python running inside your browser, so the first visit downloads and sets up that runtime. It usually takes a few seconds; when the status dot turns green you're ready. It may take longer on a slow connection.</p>
+
+    <h3>How can I share a comparison with someone?</h3>
+    <p>For Excel, <b>Download Excel report</b> gives you a workbook with a summary, a change list and row/column changes. For both Excel and Word, <b>Download JSON</b> saves the full result. Results are never stored on a server, so there is no share link.</p>
+
+    <h3>I found a bug or have a feature idea.</h3>
+    <p>Please open a <a href="https://github.com/yibre/WhatHasBeenChanged/issues" rel="noopener">GitHub issue</a>. Don't attach the actual file — just describe what you did and what result you got.</p>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <a href="privacy.html">개인정보처리방침 · Privacy Policy</a>
+</footer>
+
+</body>
+</html>

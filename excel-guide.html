@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엑셀 두 파일 비교하는 법 · How to Compare Two Excel Files — Excel Diff Tracker</title>
+<meta name="description" content="엑셀 변경점 추적기로 두 엑셀 파일의 추가·삭제·수정된 행, 열, 셀을 찾는 방법. · How to find added, deleted and changed rows, columns and cells between two Excel files.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script data-goatcounter="https://whathaschanged.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5276190774553368"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="bar">
+  <h1><a href="./" class="home-link">엑셀 변경점 추적기 · Excel Diff Tracker</a></h1>
+  <nav class="site-nav">
+    <a href="excel-guide.html" aria-current="page">엑셀 사용법 · Excel guide</a>
+    <a href="word-guide.html">워드 사용법 · Word guide</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
+</header>
+
+<main class="policy">
+  <article lang="ko">
+    <h2>엑셀 두 파일 비교하는 법</h2>
+    <p>견적서, 재고표, 정산 시트처럼 여러 사람이 고치는 엑셀 파일은 "지난 버전과 뭐가 달라졌지?"를 찾는 데 시간이 많이 듭니다. 엑셀 변경점 추적기는 두 파일을 넣으면 추가·삭제·수정된 시트, 열, 행, 셀을 색으로 표시해 줍니다. 파일은 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.</p>
+
+    <h3>1. 파일 두 개 넣기</h3>
+    <p><a href="./">메인 페이지</a>의 <b>Excel Diff Tracker</b> 탭에서 왼쪽 칸에 <b>이전 버전</b>, 오른쪽 칸에 <b>이후 버전</b> 파일을 끌어다 놓거나, 칸을 눌러 선택하세요. 순서를 반대로 넣었다면 가운데 <b>위치 바꾸기</b> 버튼을 누르면 됩니다.</p>
+    <p>읽을 수 있는 형식은 <code>.xlsx</code>, <code>.xlsm</code>, <code>.xltx</code>입니다. 예전 <code>.xls</code> 파일은 엑셀에서 <code>.xlsx</code>로 한 번 저장한 뒤 넣어 주세요.</p>
+    <p>처음 접속하면 브라우저 안에서 파이썬 비교 엔진을 준비하느라 몇 초 걸립니다. 상단의 상태 표시가 초록색이 되면 준비가 끝난 것입니다.</p>
+
+    <h3>2. 옵션 고르기</h3>
+    <ul>
+      <li><b>비교 기준 — 계산된 값 / 수식</b>: 기본값인 <b>계산된 값</b>은 셀에 보이는 결과를 비교합니다. <b>수식</b>으로 바꾸면 <code>=SUM(B2:B9)</code> 같은 수식 텍스트를 비교하므로, 결과는 같은데 수식이 바뀐 셀이나, 수식은 그대로인데 참조한 값 때문에 결과만 바뀐 셀을 구분할 수 있습니다.</li>
+      <li><b>보기 — 자동 / 변경된 부분만 / 전체 행</b>: <b>변경된 부분만</b>은 바뀐 행과 그 위아래 3행만 보여 줍니다. <b>자동</b>은 시트가 400행을 넘으면 변경된 부분만, 그 이하면 전체 행을 보여 줍니다.</li>
+      <li><b>대소문자 무시</b>: <code>Apple</code>과 <code>APPLE</code>을 같은 값으로 봅니다.</li>
+      <li><b>공백 무시</b>: 셀 안의 공백을 모두 지우고 비교합니다. 띄어쓰기만 고친 셀을 변경으로 잡고 싶지 않을 때 켜세요. 이 옵션을 끄더라도 값 앞뒤의 공백은 원래 무시합니다.</li>
+    </ul>
+    <p>옵션을 정한 뒤 <b>변경점 비교</b> 버튼을 누르세요.</p>
+
+    <h3>3. 결과 읽기</h3>
+    <p>맨 위에 셀 변경, 행 추가·삭제·수정, 열 추가·삭제, 시트 추가·삭제 개수가 요약됩니다. 그 아래 <b>표로 보기</b>에서는 시트를 엑셀처럼 보여 주면서 색으로 변경을 표시합니다.</p>
+    <div class="sample" aria-label="결과 예시">
+      <div class="viewport">
+        <table class="grid">
+          <thead><tr><th class="gut a">이전</th><th class="gut b">이후</th><th>A</th><th>B</th><th>C</th></tr></thead>
+          <tbody>
+            <tr><td class="gut a">1</td><td class="gut b">1</td><td>상품명</td><td>단가</td><td>수량</td></tr>
+            <tr class="mod"><td class="gut a">2</td><td class="gut b">2</td><td>사과</td><td class="cmod"><span class="was">1,200</span><span class="now">1,500</span></td><td>10</td></tr>
+            <tr class="add"><td class="gut a"></td><td class="gut b">3</td><td>딸기</td><td>3,000</td><td>5</td></tr>
+            <tr class="del"><td class="gut a">3</td><td class="gut b"></td><td>포도</td><td>2,500</td><td>8</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <ul>
+      <li><b>초록색 행</b>은 새로 추가된 행, <b>빨간색 행</b>은 삭제된 행, <b>노란색</b>은 값이 바뀐 행과 셀입니다.</li>
+      <li>바뀐 셀에는 이전 값이 취소선으로, 이후 값이 그 아래에 표시됩니다.</li>
+      <li>왼쪽 두 칸은 각각 이전 파일과 이후 파일에서의 행 번호입니다. 한쪽이 비어 있으면 그 파일에는 없는 행입니다.</li>
+      <li>열 머리글에 <code>*</code>가 붙어 있으면 위치가 옮겨진 열입니다. 마우스를 올리면 "이전 C열 → 이후 B열"처럼 원래 위치가 보입니다.</li>
+      <li>시트가 여러 개면 아래쪽 시트 탭으로 옮겨 다닐 수 있습니다.</li>
+    </ul>
+    <p><b>변경 목록</b> 탭은 바뀐 셀을 "시트 / 이전 위치 / 이후 위치 / 이전 값 / 이후 값" 표로 모아 보여 줍니다. 검색창에 값을 입력하면 해당하는 변경만 걸러 볼 수 있습니다.</p>
+
+    <h3>4. 결과 저장하기</h3>
+    <ul>
+      <li><b>엑셀 리포트 저장</b>: 요약, 변경 목록, 행·열 변경 세 시트로 정리된 엑셀 파일을 내려받습니다. 검토 결과를 다른 사람에게 공유할 때 편리합니다.</li>
+      <li><b>JSON 저장</b>: 비교 결과 전체를 JSON 파일로 내려받습니다. 다른 프로그램에서 결과를 가공할 때 씁니다.</li>
+    </ul>
+
+    <h3>행이 밀려도 괜찮은 이유</h3>
+    <p>단순히 같은 위치의 셀끼리 비교하면, 중간에 행 하나만 끼워 넣어도 그 아래 모든 행이 "바뀐 것"으로 보입니다. 이 도구는 행과 열을 위치가 아니라 <b>내용</b>으로 짝짓습니다. 먼저 각 열의 값을 비교해 추가·삭제·이동된 열을 찾고, 그다음 남은 열의 값으로 행을 정렬합니다. 그래서 끼워 넣은 한 줄만 "추가"로 잡힙니다. 내용이 어느 정도 닮은 행은 "수정된 행"으로, 전혀 다른 행은 "삭제 + 추가"로 나눠 보여 줍니다.</p>
+
+    <h3>알아 두면 좋은 한계</h3>
+    <ul>
+      <li>값과 수식만 비교합니다. 글꼴, 색, 셀 병합, 조건부 서식, 차트, 이미지 변경은 잡지 않습니다.</li>
+      <li>시트는 이름으로 짝짓습니다. 시트 이름을 바꾸면 "시트 삭제 + 시트 추가"로 보입니다.</li>
+      <li>브라우저를 보호하기 위해 한 시트당 3만 행, 2천 열까지만 비교합니다.</li>
+      <li>엑셀로 한 번도 열지 않고 프로그램이 만든 파일은 계산 결과가 저장돼 있지 않을 수 있습니다. 이때는 수식 텍스트로 대신 비교합니다.</li>
+    </ul>
+    <p>더 궁금한 점은 <a href="faq.html">자주 묻는 질문</a>을 참고하세요.</p>
+  </article>
+
+  <hr>
+
+  <article lang="en">
+    <h2>How to compare two Excel files</h2>
+    <p>Quotes, inventory sheets and budgets get edited by many people, and finding "what changed since the last version?" by eye takes forever. Excel Diff Tracker takes two files and highlights the sheets, columns, rows and cells that were added, deleted or modified. Files are processed entirely inside your browser and are never sent to a server.</p>
+
+    <h3>1. Add the two files</h3>
+    <p>On the <a href="./">main page</a>, open the <b>Excel Diff Tracker</b> tab. Drop the <b>before</b> file on the left and the <b>after</b> file on the right, or click a box to pick a file. If you put them in the wrong order, press <b>Swap</b> in the middle.</p>
+    <p>Supported formats are <code>.xlsx</code>, <code>.xlsm</code> and <code>.xltx</code>. For an old <code>.xls</code> file, save it as <code>.xlsx</code> in Excel first.</p>
+    <p>On your first visit, the browser takes a few seconds to load the Python comparison engine. When the status dot at the top turns green, it is ready.</p>
+
+    <h3>2. Choose options</h3>
+    <ul>
+      <li><b>Compare by — calculated value / formula</b>: the default, <b>calculated value</b>, compares what each cell displays. Switch to <b>formula</b> to compare formula text such as <code>=SUM(B2:B9)</code>. This tells apart cells whose formula changed but result didn't, and cells whose formula is unchanged but whose result moved because an input changed.</li>
+      <li><b>View — auto / changes only / all rows</b>: <b>changes only</b> shows changed rows plus three rows above and below. <b>Auto</b> shows changes only when a sheet has more than 400 rows, and all rows otherwise.</li>
+      <li><b>Ignore case</b>: treats <code>Apple</code> and <code>APPLE</code> as the same value.</li>
+      <li><b>Ignore whitespace</b>: removes every space inside a cell before comparing, so spacing-only edits are not flagged. Leading and trailing spaces are always ignored, even with this off.</li>
+    </ul>
+    <p>Then press <b>Compare</b>.</p>
+
+    <h3>3. Read the result</h3>
+    <p>A summary at the top counts changed cells, added/deleted/modified rows, added/deleted columns and added/deleted sheets. The <b>Grid view</b> shows each sheet like a spreadsheet with changes colored in.</p>
+    <div class="sample" aria-label="Example result">
+      <div class="viewport">
+        <table class="grid">
+          <thead><tr><th class="gut a">Before</th><th class="gut b">After</th><th>A</th><th>B</th><th>C</th></tr></thead>
+          <tbody>
+            <tr><td class="gut a">1</td><td class="gut b">1</td><td>Item</td><td>Unit price</td><td>Qty</td></tr>
+            <tr class="mod"><td class="gut a">2</td><td class="gut b">2</td><td>Apples</td><td class="cmod"><span class="was">1.20</span><span class="now">1.50</span></td><td>10</td></tr>
+            <tr class="add"><td class="gut a"></td><td class="gut b">3</td><td>Strawberries</td><td>3.00</td><td>5</td></tr>
+            <tr class="del"><td class="gut a">3</td><td class="gut b"></td><td>Grapes</td><td>2.50</td><td>8</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <ul>
+      <li><b>Green rows</b> were added, <b>red rows</b> were deleted, and <b>yellow</b> marks modified rows and cells.</li>
+      <li>A changed cell shows the old value struck through with the new value below it.</li>
+      <li>The two left columns are the row numbers in the before and after files. A blank number means the row doesn't exist in that file.</li>
+      <li>A column header with <code>*</code> means the column moved. Hover over it to see, for example, "before column C → after column B".</li>
+      <li>Use the sheet tabs at the bottom to move between sheets.</li>
+    </ul>
+    <p>The <b>Change list</b> tab collects every changed cell into a table of sheet, before/after position and before/after value. Type in the search box to filter it by value.</p>
+
+    <h3>4. Save the result</h3>
+    <ul>
+      <li><b>Download Excel report</b>: downloads a workbook with three sheets — summary, change list, and row/column changes. Handy for sharing a review with others.</li>
+      <li><b>Download JSON</b>: downloads the full result as JSON for processing in other tools.</li>
+    </ul>
+
+    <h3>Why inserted rows don't break the comparison</h3>
+    <p>If you compare cells by position, inserting one row makes every row below it look changed. This tool matches rows and columns by <b>content</b> instead. It first lines up columns by their values to find added, deleted and moved columns, then aligns rows using the remaining columns. Only the inserted row shows up as "added". Rows that are fairly similar are shown as "modified"; completely different rows are shown as "deleted + added".</p>
+
+    <h3>Limitations</h3>
+    <ul>
+      <li>Only values and formulas are compared. Fonts, colors, merged cells, conditional formatting, charts and images are not.</li>
+      <li>Sheets are matched by name, so a renamed sheet appears as one deleted sheet plus one added sheet.</li>
+      <li>To keep the browser responsive, up to 30,000 rows and 2,000 columns per sheet are compared.</li>
+      <li>Files generated by software and never opened in Excel may lack saved calculation results. In that case formula text is compared instead.</li>
+    </ul>
+    <p>More questions? See the <a href="faq.html">FAQ</a>.</p>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <a href="privacy.html">개인정보처리방침 · Privacy Policy</a>
+</footer>
+
+</body>
+</html>

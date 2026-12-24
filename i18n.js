@@ -29,6 +29,7 @@ const STRINGS = {
 
     hint_default: "파일은 이 브라우저 안에서만 열리고, 어디로도 전송되지 않습니다. 방문 수 집계와 광고 표시를 위해 쿠키 등이 사용될 수 있습니다.",
     footer_privacy: "개인정보처리방침",
+    footer_excel_guide: "엑셀 사용법", footer_word_guide: "워드 사용법", footer_faq: "자주 묻는 질문",
 
     tab_grid: "표로 보기",
     tab_list: "변경 목록",
@@ -141,6 +142,7 @@ const STRINGS = {
 
     hint_default: "Files are opened only inside this browser and are never sent anywhere. The site counts visits and shows ads, which may use cookies.",
     footer_privacy: "Privacy Policy",
+    footer_excel_guide: "Excel guide", footer_word_guide: "Word guide", footer_faq: "FAQ",
 
     tab_grid: "Grid view",
     tab_list: "Change list",
@@ -253,6 +255,7 @@ const STRINGS = {
 
     hint_default: "文件只会在此浏览器中打开，不会上传到任何地方。本站会统计访问次数并展示广告，可能会使用 Cookie。",
     footer_privacy: "隐私政策",
+    footer_excel_guide: "Excel 使用指南", footer_word_guide: "Word 使用指南", footer_faq: "常见问题",
 
     tab_grid: "表格视图",
     tab_list: "更改列表",
@@ -365,6 +368,7 @@ const STRINGS = {
 
     hint_default: "Los archivos solo se abren dentro de este navegador y nunca se envían a ningún lugar. El sitio cuenta las visitas y muestra anuncios, que pueden usar cookies.",
     footer_privacy: "Política de privacidad",
+    footer_excel_guide: "Guía de Excel", footer_word_guide: "Guía de Word", footer_faq: "Preguntas frecuentes",
 
     tab_grid: "Vista de tabla",
     tab_list: "Lista de cambios",

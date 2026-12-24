@@ -324,3 +324,10 @@ tbody tr:hover td:not(.gut){filter:brightness(.985)}
 .policy h3{font-size:1rem;margin:1.5rem 0 .4rem}
 .policy p,.policy li{margin:.4rem 0}
 .policy hr{border:0;border-top:1px solid var(--rule);margin:2.5rem 0}
+.site-foot{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+.site-nav{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin-left:auto;font-size:.8125rem}
+.site-nav a{color:var(--muted);text-decoration:none}
+.site-nav a:hover,.site-nav a[aria-current="page"]{color:var(--deep)}
+.site-nav a[aria-current="page"]{font-weight:600}
+.policy code{font-family:var(--mono);font-size:.875em;background:var(--rule-soft);padding:.05em .3em;border-radius:3px}
+.policy .sample{margin:1rem 0}
