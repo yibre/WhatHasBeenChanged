@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>명단·재고 목록에서 추가되고 빠진 항목 찾기 · Find Added and Removed Entries in a List — Excel Diff Tracker</title>
+<meta name="description" content="회원 명단, 재고 목록, 주소록의 두 버전에서 새로 들어오고 빠진 항목, 정보가 바뀐 항목을 찾는 방법. · How to find added, removed and updated entries between two versions of a roster or inventory list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script data-goatcounter="https://whathaschanged.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5276190774553368"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="bar">
+  <h1><a href="./" class="home-link">엑셀 변경점 추적기 · Excel Diff Tracker</a></h1>
+  <nav class="site-nav">
+    <a href="excel-guide.html">엑셀 사용법 · Excel guide</a>
+    <a href="word-guide.html">워드 사용법 · Word guide</a>
+    <a href="cases.html" aria-current="page">활용 사례 · Use cases</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
+</header>
+
+<main class="policy">
+
+  <article lang="ko">
+    <h2>명단·재고 목록에서 추가되고 빠진 항목 찾기</h2>
+    <p>지난달 회원 명단과 이번 달 명단, 지난주 재고표와 이번 주 재고표처럼 같은 형식의 목록이 주기적으로 갱신될 때가 있습니다. 이때 궁금한 것은 보통 세 가지입니다. 누가(무엇이) 새로 들어왔는지, 누가 빠졌는지, 그리고 정보가 바뀐 사람(품목)은 누구인지입니다. 엑셀의 VLOOKUP이나 조건부 서식으로도 찾을 수 있지만, 매번 수식을 만들기는 번거롭습니다. 엑셀 변경점 추적기를 쓰면 두 파일을 넣는 것만으로 세 가지를 한 번에 볼 수 있습니다.</p>
+
+    <h3>1단계: 두 목록을 같은 기준으로 정렬하기</h3>
+    <p>이 도구는 행을 위치가 아니라 내용으로 짝짓습니다. 그래서 중간에 한 줄이 들어오거나 빠져도 그 줄만 정확히 잡아냅니다. 다만 목록 전체의 <b>순서</b>가 크게 뒤섞이면, 순서가 바뀐 행이 "삭제 + 추가"로 보일 수 있습니다. 비교하기 전에 두 파일을 회원번호, 이름, 품목 코드처럼 <b>같은 열을 기준으로 정렬</b>해 두면 결과가 가장 깔끔합니다.</p>
+
+    <h3>2단계: 비교하고 색으로 구분하기</h3>
+    <div class="sample" aria-label="결과 예시">
+      <div class="viewport">
+        <table class="grid">
+          <thead><tr><th class="gut a">이전</th><th class="gut b">이후</th><th>A</th><th>B</th><th>C</th></tr></thead>
+          <tbody>
+            <tr><td class="gut a">1</td><td class="gut b">1</td><td>회원번호</td><td>이름</td><td>연락처</td></tr>
+            <tr><td class="gut a">2</td><td class="gut b">2</td><td>1001</td><td>김하늘</td><td>010-1234-0001</td></tr>
+            <tr class="del"><td class="gut a">3</td><td class="gut b"></td><td>1002</td><td>이바다</td><td>010-1234-0002</td></tr>
+            <tr class="mod"><td class="gut a">4</td><td class="gut b">3</td><td>1003</td><td>박산</td><td class="cmod"><span class="was">010-1234-0003</span><span class="now">010-9876-0003</span></td></tr>
+            <tr class="add"><td class="gut a"></td><td class="gut b">4</td><td>1004</td><td>최들</td><td>010-1234-0004</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <ul>
+      <li><b>빨간색 행</b>: 이번 목록에서 빠진 항목입니다(탈퇴한 회원, 단종된 품목).</li>
+      <li><b>초록색 행</b>: 새로 들어온 항목입니다(신규 회원, 신규 입고 품목).</li>
+      <li><b>노란색 행</b>: 그대로 있지만 정보가 바뀐 항목입니다. 바뀐 셀에 이전 값과 이후 값이 함께 표시됩니다.</li>
+    </ul>
+    <p>목록이 길다면 보기 옵션을 <b>변경된 부분만</b>으로 두세요. 바뀌지 않은 행은 접히고 변경된 곳 주변만 보입니다.</p>
+
+    <h3>3단계: 필요한 것만 골라 보기</h3>
+    <p><b>변경 목록</b> 탭에서는 값이 바뀐 셀만 표로 모아 줍니다. 특정 사람이나 품목을 검색해 그 항목에 무슨 변화가 있었는지 확인할 수 있습니다. 결과를 <b>엑셀 리포트</b>로 저장해 두면 달마다 변동 내역을 기록으로 남기기도 좋습니다.</p>
+
+    <h3>팁</h3>
+    <ul>
+      <li>입력할 때 띄어쓰기가 들쭉날쭉한 목록이라면 <b>공백 무시</b>를, 영문 이름이나 코드의 대소문자가 섞여 있다면 <b>대소문자 무시</b>를 켜서 의미 없는 차이를 걸러 내세요.</li>
+      <li>열 순서를 바꿨거나 새 열을 추가했어도 괜찮습니다. 열도 내용으로 짝짓기 때문에 "열 추가", "열 이동"으로 따로 표시됩니다.</li>
+      <li>명단에는 개인정보가 들어 있는 경우가 많습니다. 이 도구는 파일을 서버로 보내지 않으므로 안심하고 비교할 수 있습니다.</li>
+    </ul>
+  </article>
+
+  <hr>
+
+  <article lang="en">
+    <h2>Find added and removed entries in a list</h2>
+    <p>Member rosters, inventory sheets and contact lists get updated on a schedule in the same format. When a new version arrives you usually want three things: what's new, what's gone, and which entries had their details changed. You can build VLOOKUPs or conditional formatting for that, but redoing it every time is tedious. With Excel Diff Tracker you just drop in both files and see all three at once.</p>
+
+    <h3>Step 1: Sort both lists the same way</h3>
+    <p>The tool matches rows by content, not position, so a row inserted or removed in the middle is caught precisely. But if the <b>order</b> of the whole list is shuffled, moved rows can appear as "deleted + added". For the cleanest result, <b>sort both files by the same column</b> — member ID, name or item code — before comparing.</p>
+
+    <h3>Step 2: Compare and read the colors</h3>
+    <div class="sample" aria-label="Example result">
+      <div class="viewport">
+        <table class="grid">
+          <thead><tr><th class="gut a">Before</th><th class="gut b">After</th><th>A</th><th>B</th><th>C</th></tr></thead>
+          <tbody>
+            <tr><td class="gut a">1</td><td class="gut b">1</td><td>Member ID</td><td>Name</td><td>Email</td></tr>
+            <tr><td class="gut a">2</td><td class="gut b">2</td><td>1001</td><td>Alex Kim</td><td>alex@example.com</td></tr>
+            <tr class="del"><td class="gut a">3</td><td class="gut b"></td><td>1002</td><td>Sam Lee</td><td>sam@example.com</td></tr>
+            <tr class="mod"><td class="gut a">4</td><td class="gut b">3</td><td>1003</td><td>Jordan Park</td><td class="cmod"><span class="was">jordan@example.com</span><span class="now">jpark@example.com</span></td></tr>
+            <tr class="add"><td class="gut a"></td><td class="gut b">4</td><td>1004</td><td>Riley Choi</td><td>riley@example.com</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <ul>
+      <li><b>Red rows</b> are entries that left the list (cancelled members, discontinued items).</li>
+      <li><b>Green rows</b> are new entries (new members, newly stocked items).</li>
+      <li><b>Yellow rows</b> are still there but with updated details; changed cells show the old and new value together.</li>
+    </ul>
+    <p>For long lists, set View to <b>Changes only</b>. Unchanged rows collapse and only the areas around changes are shown.</p>
+
+    <h3>Step 3: Focus on what you need</h3>
+    <p>The <b>Change list</b> tab gathers only the cells whose values changed. Search for a person or item to see exactly what happened to it. Saving the result as an <b>Excel report</b> also gives you a monthly record of what changed.</p>
+
+    <h3>Tips</h3>
+    <ul>
+      <li>If entries were typed with inconsistent spacing, turn on <b>Ignore whitespace</b>; if names or codes mix upper and lower case, turn on <b>Ignore case</b> to filter out meaningless differences.</li>
+      <li>Reordered or newly added columns are fine. Columns are matched by content too, and show up separately as "column added" or "column moved".</li>
+      <li>Lists often contain personal data. Since files never leave your browser, you can compare them without uploading anything.</li>
+    </ul>
+  </article>
+
+  <p><a href="cases.html">← 활용 사례 목록 · All use cases</a></p>
+</main>
+
+<footer class="site-foot">
+  <a href="privacy.html">개인정보처리방침 · Privacy Policy</a>
+</footer>
+
+</body>
+</html>

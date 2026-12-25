@@ -331,3 +331,5 @@ tbody tr:hover td:not(.gut){filter:brightness(.985)}
 .site-nav a[aria-current="page"]{font-weight:600}
 .policy code{font-family:var(--mono);font-size:.875em;background:var(--rule-soft);padding:.05em .3em;border-radius:3px}
 .policy .sample{margin:1rem 0}
+.case-list{padding-left:1.1rem}
+.case-list li{margin:.9rem 0}

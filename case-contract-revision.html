@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계약서 수정본에서 바뀐 조항 찾기 · Find What Changed in a Revised Contract — Word Diff Tracker</title>
+<meta name="description" content="변경 표시 없이 돌아온 계약서 수정본에서 바뀐 문구를 워드 변경점 추적기로 찾는 방법. · How to find edited clauses in a revised contract that came back without tracked changes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script data-goatcounter="https://whathaschanged.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5276190774553368"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="bar">
+  <h1><a href="./" class="home-link">엑셀 변경점 추적기 · Excel Diff Tracker</a></h1>
+  <nav class="site-nav">
+    <a href="excel-guide.html">엑셀 사용법 · Excel guide</a>
+    <a href="word-guide.html">워드 사용법 · Word guide</a>
+    <a href="cases.html" aria-current="page">활용 사례 · Use cases</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
+</header>
+
+<main class="policy">
+
+  <article lang="ko">
+    <h2>계약서 수정본에서 바뀐 조항 찾기</h2>
+    <p>계약서 초안을 보냈는데 상대방이 "몇 군데 수정했습니다"라며 새 파일을 돌려보냈습니다. 변경 내용 추적 표시는 없습니다. 계약서는 숫자 하나, 단어 하나가 의미를 바꾸기 때문에 "대충 비슷해 보인다"로 넘어갈 수 없습니다. 이 글에서는 워드 변경점 추적기로 수정된 문구를 빠짐없이 찾는 방법을 정리합니다.</p>
+
+    <h3>1단계: 내가 보낸 버전과 돌아온 버전 넣기</h3>
+    <p><a href="./#word">메인 페이지의 Word Diff Tracker 탭</a>에서 왼쪽에 내가 보낸 계약서, 오른쪽에 돌아온 계약서를 넣습니다. 계약서는 외부에 올리기 부담스러운 문서이지만, 이 도구는 브라우저 안에서만 처리하므로 파일이 어디로도 전송되지 않습니다.</p>
+
+    <h3>2단계: 바뀐 문단과 단어 확인하기</h3>
+    <p><b>변경점 비교</b>를 누르면 문서 보기에서 추가된 조항은 초록색, 삭제된 조항은 빨간색, 수정된 조항은 노란색으로 표시됩니다. 수정된 조항 안에서는 지워진 단어에 취소선이, 새로 들어간 단어에 강조가 붙습니다.</p>
+    <div class="sample" aria-label="결과 예시">
+      <div class="viewport docview">
+        <p class="wp mod">제5조(대금 지급) 갑은 검수 완료일로부터 <del>30일</del><ins>60일</ins> 이내에 대금을 지급한다.</p>
+        <p class="wp">제6조(비밀유지) 양 당사자는 본 계약과 관련하여 알게 된 상대방의 정보를 제3자에게 누설하지 아니한다.</p>
+        <p class="wp mod">제9조(손해배상) 을의 <del>고의 또는 중과실로</del><ins>고의로</ins> 인하여 갑에게 손해가 발생한 경우 을은 이를 배상한다.</p>
+        <p class="wp add">제9조의2(책임 제한) 을의 배상 책임은 본 계약 금액을 한도로 한다.</p>
+      </div>
+    </div>
+    <p>위 예시에서는 지급 기한이 늘어났고, 손해배상 조항에서 "또는 중과실"이 빠졌으며, 책임 한도 조항이 새로 들어갔습니다. 세 곳 모두 상대방에게 유리한 방향의 변경이라는 것을 바로 알 수 있습니다. 이런 변경은 문서를 처음부터 다시 읽어서는 놓치기 쉽습니다.</p>
+    <p>단어는 띄어쓰기 단위로 비교합니다. 그래서 "중과실로"처럼 조사가 붙은 단어가 바뀌면, 바뀐 글자만이 아니라 그 단어 전체가 표시됩니다.</p>
+
+    <h3>3단계: 변경 목록으로 검토 메모 만들기</h3>
+    <p><b>변경 목록</b> 탭으로 가면 바뀐 조항만 모아 볼 수 있습니다. 검색창에 "지급", "배상"처럼 관심 있는 단어를 넣어 걸러 보면서, 받아들일 수정과 다시 협의할 수정을 정리하면 회신 메일을 쓰기가 훨씬 쉬워집니다.</p>
+
+    <h3>이럴 때는 주의하세요</h3>
+    <ul>
+      <li><b>머리글·바닥글, 각주, 메모</b>는 비교하지 않습니다. 계약서에 각주로 단서 조항을 달았다면 그 부분은 따로 확인하세요.</li>
+      <li><b>서식만 바뀐 것</b>(굵게, 밑줄, 글꼴)은 표시하지 않습니다. 내용 변경에 집중하는 도구입니다.</li>
+      <li>상대방이 <b>변경 내용 추적을 켠 채</b> 보냈다면, 워드에서 변경 내용을 모두 수락한 사본을 만들어 비교하면 정확합니다.</li>
+      <li>이 도구는 문구의 차이를 찾아 줄 뿐, 법적 의미를 판단하지는 않습니다. 중요한 계약은 전문가의 검토를 받으세요.</li>
+    </ul>
+  </article>
+
+  <hr>
+
+  <article lang="en">
+    <h2>Find what changed in a revised contract</h2>
+    <p>You sent a draft contract and it came back with "made a few edits" — but no tracked changes. In a contract a single number or word can change the meaning, so "looks about the same" isn't good enough. Here's how to find every edited phrase with Word Diff Tracker.</p>
+
+    <h3>Step 1: Add the version you sent and the version you got back</h3>
+    <p>Open the <a href="./#word">Word Diff Tracker tab on the main page</a>. Put the contract you sent on the left and the returned one on the right. Contracts are the kind of document you don't want to upload anywhere, and here you don't have to: everything is processed inside your browser.</p>
+
+    <h3>Step 2: Review changed paragraphs and words</h3>
+    <p>Press <b>Compare</b>. In the document view, added clauses are green, deleted clauses red and modified clauses yellow. Inside a modified clause, removed words are struck through and inserted words are highlighted.</p>
+    <div class="sample" aria-label="Example result">
+      <div class="viewport docview">
+        <p class="wp mod">5. Payment. Client shall pay each invoice within <del>30</del><ins>60</ins> days of acceptance.</p>
+        <p class="wp">6. Confidentiality. Each party shall keep the other party's confidential information secret.</p>
+        <p class="wp mod">9. Liability. Contractor shall be liable for damages caused by its willful misconduct <del>or gross negligence </del>in performing this Agreement.</p>
+        <p class="wp add">9A. Limitation. Contractor's total liability shall not exceed the contract price.</p>
+      </div>
+    </div>
+    <p>Here the payment term was extended, "or gross negligence" was dropped from the liability clause, and a new liability cap was added — all three in the other party's favor. Edits like these are easy to miss when you reread a document from the top.</p>
+
+    <h3>Step 3: Turn the change list into review notes</h3>
+    <p>The <b>Change list</b> tab collects only the changed clauses. Filter by words like "payment" or "liability" and sort the edits into ones you accept and ones to push back on — writing your reply gets much easier.</p>
+
+    <h3>Watch out for</h3>
+    <ul>
+      <li><b>Headers, footers, footnotes and comments</b> are not compared. If the contract uses footnotes for provisos, check those separately.</li>
+      <li><b>Formatting-only changes</b> (bold, underline, fonts) aren't shown; the tool focuses on content.</li>
+      <li>If the other side sent it <b>with Track Changes on</b>, make a copy with all changes accepted in Word and compare that.</li>
+      <li>The tool finds differences in wording; it doesn't judge their legal meaning. Have important contracts reviewed by a professional.</li>
+    </ul>
+  </article>
+
+  <p><a href="cases.html">← 활용 사례 목록 · All use cases</a></p>
+</main>
+
+<footer class="site-foot">
+  <a href="privacy.html">개인정보처리방침 · Privacy Policy</a>
+</footer>
+
+</body>
+</html>

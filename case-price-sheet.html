@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>견적서·단가표에서 바뀐 금액 찾기 · Find Changed Prices Between Two Quote Versions — Excel Diff Tracker</title>
+<meta name="description" content="거래처에서 받은 견적서나 단가표의 새 버전에서 어떤 금액이 바뀌었는지 엑셀 변경점 추적기로 빠르게 찾는 방법. · How to spot every changed price between two versions of a quote or price list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script data-goatcounter="https://whathaschanged.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5276190774553368"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="bar">
+  <h1><a href="./" class="home-link">엑셀 변경점 추적기 · Excel Diff Tracker</a></h1>
+  <nav class="site-nav">
+    <a href="excel-guide.html">엑셀 사용법 · Excel guide</a>
+    <a href="word-guide.html">워드 사용법 · Word guide</a>
+    <a href="cases.html" aria-current="page">활용 사례 · Use cases</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
+</header>
+
+<main class="policy">
+
+  <article lang="ko">
+    <h2>견적서·단가표에서 바뀐 금액 찾기</h2>
+    <p>거래처에서 "수정 견적서 보내드립니다"라는 메일과 함께 새 엑셀 파일이 왔습니다. 무엇을 고쳤는지는 적혀 있지 않습니다. 품목이 수십 개를 넘으면 두 파일을 나란히 띄워 놓고 한 줄씩 대조하는 것은 시간도 오래 걸리고, 한두 개를 놓치기 쉽습니다. 이 글에서는 엑셀 변경점 추적기로 바뀐 금액을 빠짐없이 찾는 순서를 정리합니다.</p>
+
+    <h3>1단계: 이전 견적서와 새 견적서 넣기</h3>
+    <p><a href="./">메인 페이지</a>에서 왼쪽에 이전 견적서, 오른쪽에 새 견적서를 넣습니다. 파일은 브라우저 안에서만 열리므로 거래처 단가 같은 민감한 정보가 외부로 나가지 않습니다.</p>
+
+    <h3>2단계: 먼저 "계산된 값"으로 비교하기</h3>
+    <p>기본 설정인 <b>계산된 값</b>으로 비교하면 화면에 보이는 숫자가 달라진 셀이 모두 표시됩니다. 단가가 바뀌면 그 품목의 금액, 소계, 부가세, 합계 셀까지 함께 노란색으로 나타납니다. 최종 금액이 얼마나 달라졌는지 한눈에 볼 수 있습니다.</p>
+    <div class="sample" aria-label="결과 예시">
+      <div class="viewport">
+        <table class="grid">
+          <thead><tr><th class="gut a">이전</th><th class="gut b">이후</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+          <tbody>
+            <tr><td class="gut a">1</td><td class="gut b">1</td><td>품목</td><td>단가</td><td>수량</td><td>금액</td></tr>
+            <tr class="mod"><td class="gut a">2</td><td class="gut b">2</td><td>A4 용지(박스)</td><td class="cmod"><span class="was">24000</span><span class="now">26500</span></td><td>10</td><td class="cmod"><span class="was">240000</span><span class="now">265000</span></td></tr>
+            <tr><td class="gut a">3</td><td class="gut b">3</td><td>토너 카트리지</td><td>89000</td><td>4</td><td>356000</td></tr>
+            <tr class="add"><td class="gut a"></td><td class="gut b">4</td><td>설치비</td><td>50000</td><td>1</td><td>50000</td></tr>
+            <tr class="mod"><td class="gut a">4</td><td class="gut b">5</td><td>합계</td><td></td><td></td><td class="cmod"><span class="was">596000</span><span class="now">671000</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>위 예시에서는 용지 단가가 오르고, 이전에 없던 "설치비" 행이 새로 들어갔습니다. 합계가 바뀐 이유가 이 두 가지라는 것을 바로 알 수 있습니다.</p>
+
+    <h3>3단계: "수식"으로 다시 비교해 직접 고친 셀만 보기</h3>
+    <p>바뀐 셀이 너무 많아 보이면 비교 기준을 <b>수식</b>으로 바꿔 한 번 더 비교해 보세요. 금액이나 합계처럼 수식으로 계산되는 셀은 수식이 그대로라면 변경으로 잡히지 않고, 상대방이 <b>직접 입력해서 바꾼 단가와 수량</b>만 남습니다. 반대로 합계 셀의 수식 자체가 바뀌었다면(예: 합계 범위에서 한 행이 빠짐) 그것도 드러납니다. 계산 실수나 누락을 찾는 데 유용합니다.</p>
+
+    <h3>4단계: 결과를 리포트로 저장해 공유하기</h3>
+    <p><b>엑셀 리포트 저장</b>을 누르면 요약, 변경 목록, 행·열 변경이 정리된 엑셀 파일을 받을 수 있습니다. 변경 목록 시트에는 위치와 이전 값·이후 값이 나란히 들어 있어서, 팀장님께 보고하거나 거래처에 "이 항목들이 바뀐 것이 맞는지" 확인을 요청할 때 그대로 첨부하기 좋습니다.</p>
+
+    <h3>이럴 때는 주의하세요</h3>
+    <ul>
+      <li><b>품목 순서를 정렬해 다시 보냈다면</b> 이동한 행이 삭제 + 추가로 많이 나타날 수 있습니다. 두 파일을 같은 기준(예: 품목명)으로 정렬해 저장한 뒤 비교하면 깔끔해집니다.</li>
+      <li><b>시트 이름이 바뀌었다면</b>(예: "견적서" → "견적서_수정") 시트 전체가 삭제 + 추가로 보입니다. 비교 전에 이름을 맞춰 주세요.</li>
+      <li>글자 색이나 굵기만 바꾼 것은 잡지 않습니다. 이 도구는 값과 수식만 비교합니다.</li>
+    </ul>
+  </article>
+
+  <hr>
+
+  <article lang="en">
+    <h2>Find changed prices between two versions of a quote</h2>
+    <p>A vendor emails "Here's the revised quote" with a new spreadsheet attached, and doesn't say what changed. With dozens of line items, checking two files side by side line by line is slow and it's easy to miss one or two edits. Here's how to catch every changed price with Excel Diff Tracker.</p>
+
+    <h3>Step 1: Add the old and new quotes</h3>
+    <p>On the <a href="./">main page</a>, put the old quote on the left and the new one on the right. Files open only inside your browser, so sensitive pricing never leaves your computer.</p>
+
+    <h3>Step 2: Compare by "Calculated value" first</h3>
+    <p>With the default <b>Calculated value</b> setting, every cell whose displayed number changed is highlighted. When a unit price changes, that line's amount, the subtotal, tax and total light up too, so you see at a glance how much the bottom line moved.</p>
+    <div class="sample" aria-label="Example result">
+      <div class="viewport">
+        <table class="grid">
+          <thead><tr><th class="gut a">Before</th><th class="gut b">After</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+          <tbody>
+            <tr><td class="gut a">1</td><td class="gut b">1</td><td>Item</td><td>Unit price</td><td>Qty</td><td>Amount</td></tr>
+            <tr class="mod"><td class="gut a">2</td><td class="gut b">2</td><td>Copy paper (case)</td><td class="cmod"><span class="was">42</span><span class="now">46.5</span></td><td>10</td><td class="cmod"><span class="was">420</span><span class="now">465</span></td></tr>
+            <tr><td class="gut a">3</td><td class="gut b">3</td><td>Toner cartridge</td><td>89</td><td>4</td><td>356</td></tr>
+            <tr class="add"><td class="gut a"></td><td class="gut b">4</td><td>Installation</td><td>50</td><td>1</td><td>50</td></tr>
+            <tr class="mod"><td class="gut a">4</td><td class="gut b">5</td><td>Total</td><td></td><td></td><td class="cmod"><span class="was">776</span><span class="now">871</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>In this example the paper price went up and a new "Installation" line appeared — the two reasons the total changed.</p>
+
+    <h3>Step 3: Compare again by "Formula" to see only direct edits</h3>
+    <p>If too many cells are highlighted, switch <b>Compare by</b> to <b>Formula</b> and compare again. Calculated cells such as amounts and totals drop out as long as their formulas are unchanged, leaving only the <b>unit prices and quantities someone actually typed in</b>. And if a total's formula itself changed — say, a row fell out of the SUM range — that shows up too, which makes this a good way to catch calculation mistakes.</p>
+
+    <h3>Step 4: Save a report to share</h3>
+    <p><b>Download Excel report</b> gives you a workbook with a summary, a change list and row/column changes. The change list puts each position next to its before and after value, ready to attach when you report to your manager or ask the vendor to confirm the changes.</p>
+
+    <h3>Watch out for</h3>
+    <ul>
+      <li><b>Re-sorted line items</b> can show up as many deleted + added rows. Sort both files the same way (e.g. by item name) before comparing.</li>
+      <li><b>Renamed sheets</b> (e.g. "Quote" → "Quote_rev") appear as a whole sheet deleted and added. Match the names first.</li>
+      <li>Changes to font color or bold alone aren't detected — only values and formulas are compared.</li>
+    </ul>
+  </article>
+
+  <p><a href="cases.html">← 활용 사례 목록 · All use cases</a></p>
+</main>
+
+<footer class="site-foot">
+  <a href="privacy.html">개인정보처리방침 · Privacy Policy</a>
+</footer>
+
+</body>
+</html>
