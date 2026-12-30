@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보고서·논문 교정본에서 고쳐진 곳 확인하기 · See Every Edit in a Proofread Report or Thesis — Word Diff Tracker</title>
+<meta name="description" content="지도교수, 상사, 교정자가 고쳐서 돌려준 보고서나 논문에서 수정된 문장과 단어를 찾는 방법. · How to find every edited sentence and word in a report or thesis returned by a reviewer or editor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script data-goatcounter="https://whathaschanged.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5276190774553368"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="bar">
+  <h1><a href="./" class="home-link">엑셀 변경점 추적기 · Excel Diff Tracker</a></h1>
+  <nav class="site-nav">
+    <a href="excel-guide.html">엑셀 사용법 · Excel guide</a>
+    <a href="word-guide.html">워드 사용법 · Word guide</a>
+    <a href="cases.html" aria-current="page">활용 사례 · Use cases</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
+</header>
+
+<main class="policy">
+
+  <article lang="ko">
+    <h2>보고서·논문 교정본에서 고쳐진 곳 확인하기</h2>
+    <p>보고서를 상사에게, 논문 초고를 지도교수나 교정 업체에 보냈더니 "수정해서 보냈어요"라며 파일이 돌아왔습니다. 그런데 변경 내용 추적이 꺼져 있었거나, 다른 프로그램을 거쳐 표시가 사라져서 어디를 고쳤는지 알 수 없습니다. 수십 쪽짜리 문서를 처음부터 대조하는 대신, 워드 변경점 추적기로 고쳐진 곳만 골라 보는 방법을 정리합니다.</p>
+
+    <h3>1단계: 보낸 원고와 돌아온 원고 넣기</h3>
+    <p><a href="./#word">메인 페이지의 Word Diff Tracker 탭</a>에서 왼쪽에 내가 보낸 원고, 오른쪽에 돌아온 원고를 넣습니다. 아직 발표하지 않은 논문이나 사내 보고서도 브라우저 안에서만 처리되므로 외부로 전송되지 않습니다.</p>
+
+    <h3>2단계: 고쳐진 문장과 단어 보기</h3>
+    <p>비교하면 수정된 문단은 노란색으로 표시되고, 문단 안에서 지워진 단어에는 취소선이, 새로 들어간 단어에는 강조가 붙습니다. 교정은 보통 문장 전체가 아니라 단어 몇 개를 고치는 경우가 많아서, 단어 단위로 보여 주는 것이 특히 도움이 됩니다.</p>
+    <div class="sample" aria-label="결과 예시">
+      <div class="viewport docview">
+        <p class="wp mod">본 연구는 설문 응답자 <del>312명을</del><ins>298명을</ins> 대상으로 분석하였다.</p>
+        <p class="wp">응답자의 평균 연령은 34.2세였다.</p>
+        <p class="wp mod">분석 결과, 두 집단 간 차이는 통계적으로 <del>유의미했다.</del><ins>유의하였다(p &lt; .05).</ins></p>
+        <p class="wp del">이는 선행 연구와 일치하는 결과로 보인다.</p>
+      </div>
+    </div>
+    <p>위 예시에서는 표본 수가 고쳐졌고, 문장 표현이 다듬어지면서 유의확률이 추가되었으며, 근거가 약한 문장 하나가 삭제되었습니다. 표본 수 같은 숫자 수정은 눈으로 대조할 때 가장 놓치기 쉬운 부분입니다.</p>
+
+    <h3>3단계: 변경 목록으로 하나씩 확인하기</h3>
+    <p><b>변경 목록</b> 탭에서는 수정·추가·삭제된 문단만 모아 볼 수 있습니다. 하나씩 읽어 내려가며 받아들일 수정과 다시 이야기할 수정을 표시해 두면, 교정자에게 회신하거나 다음 원고를 고칠 때 빠뜨리는 부분이 없습니다. 맞춤법이나 띄어쓰기 수정이 너무 많아 내용 수정이 묻힌다면 <b>공백 무시</b>를 켜서 띄어쓰기만 바뀐 문단을 걸러 내 보세요.</p>
+
+    <h3>논문·보고서에서 특히 주의할 점</h3>
+    <ul>
+      <li><b>각주와 미주는 비교하지 않습니다.</b> 인용 표기를 각주로 하는 논문이라면 각주 수정은 따로 확인해야 합니다.</li>
+      <li><b>그림과 도표 이미지</b>는 비교하지 않습니다. 다만 그림 캡션이나 표 안의 글자는 본문처럼 비교됩니다.</li>
+      <li><b>머리글·바닥글</b>(쪽 번호, 러닝 타이틀)과 <b>메모</b>도 비교 대상이 아닙니다. 교정자가 메모로 남긴 의견은 워드에서 직접 확인하세요.</li>
+      <li>서식(글꼴, 크기, 줄 간격)만 바뀐 것은 표시하지 않습니다.</li>
+    </ul>
+  </article>
+
+  <hr>
+
+  <article lang="en">
+    <h2>See every edit in a proofread report or thesis</h2>
+    <p>You sent a report to your manager, or a thesis draft to your advisor or an editing service, and it came back with "here's my revised version". But Track Changes was off, or the markup got lost along the way, so you can't tell what was edited. Instead of comparing dozens of pages from the top, here's how to see only the edits with Word Diff Tracker.</p>
+
+    <h3>Step 1: Add the draft you sent and the one you got back</h3>
+    <p>Open the <a href="./#word">Word Diff Tracker tab on the main page</a>. Put your draft on the left and the returned one on the right. Unpublished papers and internal reports are processed only inside your browser and never sent anywhere.</p>
+
+    <h3>Step 2: See edited sentences and words</h3>
+    <p>Modified paragraphs are highlighted in yellow; inside each, removed words are struck through and inserted words are highlighted. Proofreading usually changes a few words rather than whole sentences, so word-level marking is especially useful here.</p>
+    <div class="sample" aria-label="Example result">
+      <div class="viewport docview">
+        <p class="wp mod">This study analyzed responses from <del>312</del><ins>298</ins> survey participants.</p>
+        <p class="wp">The mean age of respondents was 34.2 years.</p>
+        <p class="wp mod">The difference between the two groups was <del>very</del><ins>statistically</ins> <del>significant.</del><ins>significant (p &lt; .05).</ins></p>
+        <p class="wp del">This appears to be consistent with prior research.</p>
+      </div>
+    </div>
+    <p>Here the sample size was corrected, a sentence was tightened and a p-value added, and one weakly supported sentence was removed. Numeric corrections like the sample size are exactly what's easiest to miss when comparing by eye.</p>
+
+    <h3>Step 3: Work through the change list</h3>
+    <p>The <b>Change list</b> tab collects only modified, added and deleted paragraphs. Read through them and mark which edits you accept and which to discuss, so nothing slips through when you reply to your reviewer or revise the next draft. If spacing fixes are burying the content edits, turn on <b>Ignore whitespace</b> to filter out paragraphs where only spacing changed.</p>
+
+    <h3>Things to watch for in papers and reports</h3>
+    <ul>
+      <li><b>Footnotes and endnotes are not compared.</b> If your citation style uses footnotes, check footnote edits separately.</li>
+      <li><b>Figures and chart images</b> are not compared, though figure captions and text inside tables are compared like body text.</li>
+      <li><b>Headers and footers</b> (page numbers, running titles) and <b>comments</b> are not included. Read reviewer comments directly in Word.</li>
+      <li>Formatting-only changes (font, size, line spacing) are not shown.</li>
+    </ul>
+  </article>
+
+  <p><a href="cases.html">← 활용 사례 목록 · All use cases</a></p>
+</main>
+
+<footer class="site-foot">
+  <a href="privacy.html">개인정보처리방침 · Privacy Policy</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터 정리 후 의도하지 않은 변경 찾기 · Verify a Spreadsheet Cleanup Didn't Break Anything — Excel Diff Tracker</title>
+<meta name="description" content="찾아 바꾸기, 매크로, 정렬로 엑셀 데이터를 정리한 뒤 의도한 셀만 바뀌었는지 검증하는 방법. · How to check that a find-and-replace, macro or cleanup changed only what you meant to change.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script data-goatcounter="https://whathaschanged.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5276190774553368"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="bar">
+  <h1><a href="./" class="home-link">엑셀 변경점 추적기 · Excel Diff Tracker</a></h1>
+  <nav class="site-nav">
+    <a href="excel-guide.html">엑셀 사용법 · Excel guide</a>
+    <a href="word-guide.html">워드 사용법 · Word guide</a>
+    <a href="cases.html" aria-current="page">활용 사례 · Use cases</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
+</header>
+
+<main class="policy">
+
+  <article lang="ko">
+    <h2>데이터 정리 후 의도하지 않은 변경 찾기</h2>
+    <p>엑셀 데이터를 정리하다 보면 "찾아 바꾸기"로 표기를 통일하거나, 매크로로 값을 일괄 수정하거나, 필요 없는 열을 지우는 일이 많습니다. 작업이 끝나면 늘 같은 걱정이 남습니다. <b>바꾸려던 셀만 바뀌었을까?</b> 찾아 바꾸기가 엉뚱한 셀까지 고쳤거나, 정렬할 때 범위를 잘못 잡아 한 열만 따로 섞였거나, 수식이 들어 있던 셀이 값으로 덮어써졌을 수 있습니다. 작업 전 파일을 하나 남겨 두고 작업 후 파일과 비교하면 이런 사고를 바로 찾을 수 있습니다.</p>
+
+    <h3>1단계: 작업 전에 사본 남기기</h3>
+    <p>정리를 시작하기 전에 원본을 다른 이름으로 저장해 두세요(예: <code>고객목록_정리전.xlsx</code>). 이미 작업을 끝냈다면 메일 첨부, 공유 드라이브의 이전 버전 기록 등에서 작업 전 파일을 찾을 수 있습니다.</p>
+
+    <h3>2단계: 비교하고 변경 수 확인하기</h3>
+    <p><a href="./">메인 페이지</a>에서 왼쪽에 작업 전 파일, 오른쪽에 작업 후 파일을 넣고 비교합니다. 가장 먼저 볼 것은 맨 위의 <b>요약 숫자</b>입니다. 예를 들어 "서울특별시"를 "서울"로 120건 바꾼 작업이었다면, 셀 변경이 120 언저리여야 합니다. 숫자가 훨씬 크거나, 행 추가·삭제나 열 삭제처럼 예상하지 못한 항목이 있다면 무언가 잘못된 것입니다.</p>
+    <div class="sample" aria-label="결과 예시">
+      <div class="viewport">
+        <table class="grid">
+          <thead><tr><th class="gut a">이전</th><th class="gut b">이후</th><th>A</th><th>B</th><th>C</th></tr></thead>
+          <tbody>
+            <tr><td class="gut a">1</td><td class="gut b">1</td><td>고객명</td><td>지역</td><td>메모</td></tr>
+            <tr class="mod"><td class="gut a">2</td><td class="gut b">2</td><td>한빛상사</td><td class="cmod"><span class="was">서울특별시</span><span class="now">서울</span></td><td>정기 주문</td></tr>
+            <tr class="mod"><td class="gut a">3</td><td class="gut b">3</td><td>누리유통</td><td>부산</td><td class="cmod"><span class="was">서울특별시 지점 경유</span><span class="now">서울 지점 경유</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>위 예시에서 두 번째 변경은 의도하지 않은 것입니다. "지역" 열만 바꾸려 했는데, 찾아 바꾸기가 "메모" 열의 문장 속 단어까지 고쳤습니다. 이런 변경은 <b>변경 목록</b> 탭에서 열 위치를 훑어보면 쉽게 눈에 띕니다.</p>
+
+    <h3>3단계: "수식"으로 비교해 덮어쓴 수식 찾기</h3>
+    <p>정리 작업에서 특히 놓치기 쉬운 사고는 <b>수식이 값으로 바뀌는 것</b>입니다. "값으로 붙여넣기"를 잘못된 범위에 했거나, 매크로가 수식 셀에 결과값을 써 넣은 경우입니다. 이때 화면에 보이는 숫자는 그대로라서, 기본 설정인 "계산된 값" 비교로는 변경이 잡히지 않습니다.</p>
+    <p>비교 기준을 <b>수식</b>으로 바꿔 다시 비교하세요. 예전에는 <code>=B2*C2</code>였던 셀이 이제 <code>240000</code>이라는 숫자라면 변경으로 표시됩니다. 지금은 결과가 같아 보여도, 나중에 단가나 수량이 바뀌면 그 셀만 다시 계산되지 않아 틀린 값이 됩니다. 미리 찾아 고쳐 두세요.</p>
+
+    <h3>이런 사고도 찾을 수 있습니다</h3>
+    <ul>
+      <li><b>열 하나만 정렬된 경우</b>: 정렬 범위를 한 열만 잡으면 그 열의 값만 섞여 행이 어긋납니다. 비교하면 많은 행이 수정되거나 삭제 + 추가된 것으로 나타나므로 바로 알 수 있습니다.</li>
+      <li><b>필요한 열을 지운 경우</b>: 요약에 "열 삭제"가 나타나고, 표에서 해당 열이 빨간색으로 표시됩니다.</li>
+      <li><b>빈 행을 지우다 데이터 행까지 지운 경우</b>: 빨간색 행으로 표시되고 왼쪽에 원래 행 번호가 남아 있어서, 원본의 어느 행이 사라졌는지 바로 확인할 수 있습니다.</li>
+    </ul>
+
+    <h3>팁</h3>
+    <ul>
+      <li>대소문자나 띄어쓰기만 정리하는 작업이었다면, 같은 두 파일을 <b>대소문자 무시</b>·<b>공백 무시</b>를 켜고 다시 비교해 보세요. 그래도 변경으로 남는 셀은 대소문자나 띄어쓰기가 아니라 내용 자체가 바뀐 셀이므로, 의도하지 않은 변경일 가능성이 높습니다.</li>
+      <li>검증이 끝난 비교 결과를 <b>엑셀 리포트</b>로 저장해 두면, 나중에 "언제 무엇을 바꿨는지" 기록으로 쓸 수 있습니다.</li>
+    </ul>
+  </article>
+
+  <hr>
+
+  <article lang="en">
+    <h2>Verify a spreadsheet cleanup didn't break anything</h2>
+    <p>Cleaning up spreadsheet data often means a find-and-replace to standardize spelling, a macro that updates values in bulk, or deleting columns you don't need. When you're done, the same worry remains: <b>did only the cells I meant to change actually change?</b> Find-and-replace may have hit cells you didn't intend, a sort may have scrambled a single column, or formulas may have been overwritten with plain values. Keep a copy from before the work, compare it with the result, and these mistakes show up immediately.</p>
+
+    <h3>Step 1: Save a copy before you start</h3>
+    <p>Before cleaning, save the original under another name (e.g. <code>customers_before.xlsx</code>). If you've already finished, look for the earlier version in an email attachment or your shared drive's version history.</p>
+
+    <h3>Step 2: Compare and check the counts</h3>
+    <p>On the <a href="./">main page</a>, put the before file on the left and the after file on the right and compare. Look at the <b>summary numbers</b> first. If your job was replacing "Street" with "St." in 120 addresses, changed cells should be around 120. A much larger number, or unexpected items like added/deleted rows or a deleted column, means something went wrong.</p>
+    <div class="sample" aria-label="Example result">
+      <div class="viewport">
+        <table class="grid">
+          <thead><tr><th class="gut a">Before</th><th class="gut b">After</th><th>A</th><th>B</th><th>C</th></tr></thead>
+          <tbody>
+            <tr><td class="gut a">1</td><td class="gut b">1</td><td>Customer</td><td>Address</td><td>Notes</td></tr>
+            <tr class="mod"><td class="gut a">2</td><td class="gut b">2</td><td>Brightline Co.</td><td class="cmod"><span class="was">12 Oak Street</span><span class="now">12 Oak St.</span></td><td>Monthly order</td></tr>
+            <tr class="mod"><td class="gut a">3</td><td class="gut b">3</td><td>Northwind Supply</td><td>88 Pine Ave.</td><td class="cmod"><span class="was">Ship via Main Street depot</span><span class="now">Ship via Main St. depot</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>The second change in this example wasn't intended. Only the Address column was supposed to change, but find-and-replace also edited a sentence in the Notes column. Skim the column positions in the <b>Change list</b> tab and changes like this stand out.</p>
+
+    <h3>Step 3: Compare by "Formula" to catch overwritten formulas</h3>
+    <p>A particularly easy mistake to miss is <b>a formula turning into a plain value</b> — pasting values over the wrong range, or a macro writing results into formula cells. The displayed number stays the same, so the default "Calculated value" comparison won't flag it.</p>
+    <p>Switch <b>Compare by</b> to <b>Formula</b> and compare again. A cell that used to be <code>=B2*C2</code> and is now the number <code>2400</code> shows up as changed. It looks right today, but the next time a price or quantity changes, that cell won't recalculate and will silently be wrong. Fix it now.</p>
+
+    <h3>Other mistakes this catches</h3>
+    <ul>
+      <li><b>Sorting a single column</b>: if the sort range covers only one column, its values get shuffled out of line with the rest of each row. The comparison shows many modified or deleted + added rows, so you'll notice right away.</li>
+      <li><b>Deleting a column you needed</b>: "Columns deleted" appears in the summary and the column is marked red in the table.</li>
+      <li><b>Deleting data rows while removing blank ones</b>: they appear as red rows with their original row numbers on the left, so you can see exactly which rows disappeared.</li>
+    </ul>
+
+    <h3>Tips</h3>
+    <ul>
+      <li>If the job was only fixing letter case or spacing, compare the same two files again with <b>Ignore case</b> and <b>Ignore whitespace</b> on. Any cell still flagged changed in content, not just case or spacing — so it was likely an unintended change.</li>
+      <li>Save the verified result as an <b>Excel report</b> to keep a record of what changed and when.</li>
+    </ul>
+  </article>
+
+  <p><a href="cases.html">← 활용 사례 목록 · All use cases</a></p>
+</main>
+
+<footer class="site-foot">
+  <a href="privacy.html">개인정보처리방침 · Privacy Policy</a>
+</footer>
+
+</body>
+</html>
