@@ -333,3 +333,13 @@ tbody tr:hover td:not(.gut){filter:brightness(.985)}
 .policy .sample{margin:1rem 0}
 .case-list{padding-left:1.1rem}
 .case-list li{margin:.9rem 0}
+
+/* ── 메인 소개 글 / 소개 페이지 ─────────────── */
+.intro{max-width:760px;margin:3rem auto 0;padding-top:2rem;border-top:1px solid var(--rule);color:var(--ink)}
+.intro h2{font-size:1.125rem;margin:0 0 .5rem}
+.intro h3{font-size:.9375rem;margin:1.4rem 0 .35rem}
+.intro p,.intro li{margin:.35rem 0;color:var(--muted)}
+.intro-links{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:1.4rem !important}
+.intro-links a{color:var(--deep)}
+.changelog{list-style:none;padding:0}
+.changelog time{display:inline-block;min-width:7.5rem;font-family:var(--mono);font-size:.8125rem;color:var(--muted)}

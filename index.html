@@ -208,6 +208,27 @@
     <div class="viewport" id="wordListWrap" hidden></div>
   </section>
 </section>
+
+<!-- 소개 글 (엑셀/워드 탭 어디서나 보임) -->
+<section class="intro">
+  <h2 data-i18n="intro_title">두 파일에서 무엇이 바뀌었는지, 브라우저에서 바로</h2>
+  <p data-i18n="intro_what">엑셀 변경점 추적기는 같은 문서의 두 버전을 넣으면 추가·삭제·수정된 곳을 색으로 표시해 주는 무료 도구입니다. 엑셀 파일은 시트·열·행·셀 단위로, 워드 문서는 문단과 단어 단위로 비교합니다. 설치나 회원가입 없이 브라우저만 있으면 됩니다.</p>
+  <h3 data-i18n="intro_how_title">파일이 서버로 가지 않는 이유</h3>
+  <p data-i18n="intro_how">비교는 전부 여러분의 브라우저 안에서 일어납니다. WebAssembly로 동작하는 파이썬(Pyodide)이 브라우저 안의 백그라운드 작업으로 파일을 읽고 비교한 뒤, 결과만 화면에 그립니다. 이 사이트에는 파일을 받는 서버가 없으므로 계약서, 명단, 사내 자료처럼 민감한 파일도 안심하고 비교할 수 있습니다.</p>
+  <h3 data-i18n="intro_detect_title">무엇을 찾아 주나요</h3>
+  <ul>
+    <li data-i18n="intro_detect_excel">엑셀: 시트 추가·삭제, 열 추가·삭제·이동, 행 추가·삭제·수정, 셀 값 변경. 행과 열을 위치가 아니라 내용으로 짝짓기 때문에, 중간에 행을 끼워 넣어도 그 한 줄만 추가로 잡힙니다. 계산된 값과 수식 중 무엇을 기준으로 비교할지 고를 수 있습니다.</li>
+    <li data-i18n="intro_detect_word">워드: 문단 추가·삭제·수정과, 수정된 문단 안에서 지워지고 새로 들어간 단어. 표는 행 단위로 비교합니다.</li>
+  </ul>
+  <h3 data-i18n="intro_when_title">이럴 때 쓰세요</h3>
+  <p data-i18n="intro_when">거래처가 보낸 수정 견적서에서 바뀐 금액을 찾을 때, 변경 표시 없이 돌아온 계약서나 논문 교정본을 검토할 때, 지난달과 이번 달 명단에서 들어오고 빠진 사람을 확인할 때, 데이터를 정리한 뒤 의도한 셀만 바뀌었는지 검증할 때 유용합니다.</p>
+  <p class="intro-links">
+    <a href="excel-guide.html" data-i18n="footer_excel_guide">엑셀 사용법</a>
+    <a href="word-guide.html" data-i18n="footer_word_guide">워드 사용법</a>
+    <a href="cases.html" data-i18n="footer_cases">활용 사례</a>
+    <a href="faq.html" data-i18n="footer_faq">자주 묻는 질문</a>
+  </p>
+</section>
 </main>
 
 <footer class="site-foot">
@@ -215,6 +236,7 @@
   <a href="word-guide.html" data-i18n="footer_word_guide">워드 사용법</a>
   <a href="cases.html" data-i18n="footer_cases">활용 사례</a>
   <a href="faq.html" data-i18n="footer_faq">자주 묻는 질문</a>
+  <a href="about.html" data-i18n="footer_about">소개</a>
   <a href="privacy.html" data-i18n="footer_privacy">개인정보처리방침</a>
 </footer>
 
