@@ -343,3 +343,50 @@ tbody tr:hover td:not(.gut){filter:brightness(.985)}
 .intro-links a{color:var(--deep)}
 .changelog{list-style:none;padding:0}
 .changelog time{display:inline-block;min-width:7.5rem;font-family:var(--mono);font-size:.8125rem;color:var(--muted)}
+
+/* ── 파워포인트 슬라이드 보기 ────────────────── */
+.pptview{padding:1.25rem}
+.pptview .pslide{max-width:860px;margin:0 auto 2rem}
+.pptview .pslide h3{margin:0 0 .5rem;font-size:.875rem;font-weight:600}
+.pptview .pslide h3 span{font-weight:400;color:var(--muted)}
+.pptview .pslide h3 em{
+  font-style:normal;font-size:.6875rem;font-weight:500;padding:.1rem .45rem;margin-left:.3rem;
+  background:var(--mod-bg);color:var(--mod);
+}
+.pptview .pslide.add h3 em{background:var(--add-bg);color:var(--add)}
+.pptview .pslide.del h3 em{background:var(--del-bg);color:var(--del)}
+.pptview .slide{display:block;width:100%;max-width:860px;margin:0 auto;background:#fff;border:1px solid var(--rule)}
+.pptview .pslide.add .slide{border-color:var(--add-edge);border-width:2px}
+.pptview .pslide.del .slide{border-color:var(--del-edge);border-width:2px;opacity:.75}
+.slide rect,.slide line{vector-effect:non-scaling-stroke}
+.slide .o rect{fill:#f6f8f7;fill-opacity:.7;stroke:var(--rule)}
+.slide .o.add rect{fill:var(--add-bg);stroke:var(--add)}
+.slide .o.del rect{fill:var(--del-bg);stroke:var(--del)}
+.slide .o.mod rect{fill:var(--mod-bg);stroke:var(--mod)}
+.slide .o.k-group rect{fill:none}
+.slide .ghost rect{fill:none;stroke:var(--mod);stroke-dasharray:5 4}
+.slide .trail{stroke:var(--mod);stroke-width:1.5}
+.slide .tip{fill:var(--mod)}
+.slide foreignObject div{
+  height:100%;overflow:hidden;padding:2px 6px;box-sizing:border-box;
+  line-height:1.2;white-space:pre-wrap;color:var(--ink);
+}
+.slide .o.del foreignObject div{color:var(--del);text-decoration:line-through}
+.pptview .pslide ul{list-style:none;margin:.6rem 0 0;padding:0;font-size:.8125rem}
+.pptview .pslide li{margin:.25rem 0;padding:.2rem .6rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.pptview .pslide li.add{background:var(--add-bg)}
+.pptview .pslide li.del{background:var(--del-bg)}
+.pptview .pslide li.mod{background:var(--mod-bg)}
+.pptview ins{background:var(--add-bg);color:var(--add)}
+.pptview del{background:var(--del-bg);color:var(--del)}
+.pptview .wgap{text-align:center;color:var(--muted);font-size:.8125rem;border:dashed var(--rule);border-width:1px 0;padding:.4rem 0}
+.legend .was::before{border:1px dashed var(--mod)}
+
+/* ── 결과 새 창 ─────────────────────────────── */
+.viewer-files{margin:0 0 .9rem;font-family:var(--mono);font-size:.875rem;overflow-wrap:anywhere}
+.viewer :is(.bar,.apptabs,.stage,.controls,.note,.sample,.intro,.site-foot,.popout,#dlReport){display:none}
+.viewer main{max-width:none}
+.viewer #result{margin-top:0}
+.viewer .viewport{max-height:calc(100vh - 190px)}
+.viewer .pptview{max-height:none}
+.viewer .pptview :is(.pslide,.slide){max-width:1200px}

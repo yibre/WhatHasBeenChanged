@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPT 두 파일 비교하는 법 · How to Compare Two PowerPoint Files — PPT Diff Tracker</title>
+<meta name="description" content="파워포인트 두 버전에서 옮겨진 오브젝트, 바뀐 텍스트, 추가·삭제된 슬라이드를 찾는 방법. · How to find moved objects, changed text and added or deleted slides between two PowerPoint files.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script data-goatcounter="https://whathaschanged.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5276190774553368"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="bar">
+  <h1><a href="./" class="home-link">엑셀 변경점 추적기 · Excel Diff Tracker</a></h1>
+  <nav class="site-nav">
+    <a href="excel-guide.html">엑셀 사용법 · Excel guide</a>
+    <a href="word-guide.html">워드 사용법 · Word guide</a>
+    <a href="ppt-guide.html" aria-current="page">PPT 사용법 · PPT guide</a>
+    <a href="cases.html">활용 사례 · Use cases</a>
+    <a href="faq.html">FAQ</a>
+    <a href="about.html">소개 · About</a>
+  </nav>
+</header>
+
+<main class="policy">
+  <article lang="ko">
+    <h2>PPT 두 파일 비교하는 법</h2>
+    <p>발표 자료는 글자뿐 아니라 상자의 위치, 그림, 슬라이드 순서까지 바뀌기 때문에 두 버전을 눈으로 대조하기가 특히 어렵습니다. PPT 변경점 추적기는 두 파일을 넣으면 어떤 오브젝트가 옮겨지고, 바뀌고, 추가되고, 삭제됐는지 슬라이드별로 보여 줍니다. 파일은 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.</p>
+
+    <h3>1. 파일 두 개 넣기</h3>
+    <p><a href="./#ppt">메인 페이지의 PPT Diff Tracker 탭</a>에서 왼쪽 칸에 <b>이전 버전</b>, 오른쪽 칸에 <b>이후 버전</b>을 끌어다 놓거나 칸을 눌러 선택하세요. 순서가 바뀌었다면 <b>위치 바꾸기</b>를 누르면 됩니다.</p>
+    <p>읽을 수 있는 형식은 <code>.pptx</code>, <code>.pptm</code>, <code>.potx</code>, <code>.ppsx</code>입니다. 예전 <code>.ppt</code> 파일은 파워포인트에서 <code>.pptx</code>로 저장한 뒤 넣어 주세요.</p>
+
+    <h3>2. 옵션 고르기</h3>
+    <p><b>대소문자 무시</b>와 <b>공백 무시</b>는 오브젝트 안의 텍스트를 비교할 때 적용됩니다. 정한 뒤 <b>변경점 비교</b>를 누르세요.</p>
+
+    <h3>3. 결과 읽기</h3>
+    <p>맨 위에 슬라이드와 오브젝트의 변경 개수가 요약됩니다. <b>슬라이드 보기</b>는 바뀐 슬라이드만 골라, 오브젝트를 상자로 나타낸 약식 그림으로 보여 줍니다.</p>
+    <div class="sample" aria-label="결과 예시">
+      <div class="viewport pptview">
+        <svg class="slide" viewBox="0 0 960 300">
+          <g class="ghost"><rect x="60" y="80" width="240" height="120"/></g>
+          <g class="o mod"><rect x="370" y="80" width="240" height="120"/><foreignObject x="370" y="80" width="240" height="120"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:24px">옮겨진 상자</div></foreignObject></g>
+          <g class="o add"><rect x="690" y="80" width="210" height="120"/><foreignObject x="690" y="80" width="210" height="120"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:24px">새 상자</div></foreignObject></g>
+          <line class="trail" x1="180" y1="140" x2="490" y2="140"/><circle class="tip" cx="490" cy="140" r="5"/>
+        </svg>
+      </div>
+    </div>
+    <ul>
+      <li><b>초록색</b>은 추가된 오브젝트, <b>노란색</b>은 바뀐 오브젝트입니다. 삭제된 오브젝트는 <b>빨간색</b>으로 표시됩니다.</li>
+      <li><b>점선 상자</b>는 이전 위치입니다. 새 위치까지 선으로 이어져 어디로 옮겨졌는지 알 수 있습니다.</li>
+      <li>그림 아래에는 바뀐 내용이 글로 적힙니다. 위치와 크기는 cm로, 텍스트는 지워진 단어와 새로 들어간 단어로 나뉘어 표시됩니다.</li>
+      <li>슬라이드가 추가·삭제되거나 순서가 바뀌면 제목 옆에 표시가 붙습니다.</li>
+    </ul>
+    <p><b>변경 목록</b> 탭은 모든 변경을 "슬라이드 / 오브젝트 / 변경 / 이전 값 / 이후 값" 표로 모아 보여 주며, 검색할 수 있습니다. <b>새 창으로 보기</b>를 누르면 결과만 넓은 창에 따로 띄울 수 있습니다.</p>
+
+    <h3>오브젝트는 어떻게 짝짓나요?</h3>
+    <p>파워포인트 파일에는 오브젝트마다 고유 ID가 들어 있습니다. 이 도구는 모양이나 글자가 아니라 <b>ID</b>로 짝을 찾습니다. 그래서 위치와 글자가 모두 바뀐 상자도 같은 상자로 알아보고, 반대로 지운 뒤 똑같이 다시 만든 상자는 "삭제 + 추가"로 구분합니다. 그룹을 통째로 옮기면 그룹 하나만 이동한 것으로 표시합니다.</p>
+
+    <h3>알아 두면 좋은 한계</h3>
+    <ul>
+      <li>글꼴·색 같은 서식, 차트 데이터, SmartArt 내용, 애니메이션, 발표자 노트는 비교하지 않습니다.</li>
+      <li>슬라이드 그림은 위치를 보여 주기 위한 약식 그림이며, 실제 디자인과 다릅니다.</li>
+      <li>다른 프로그램에서 다시 저장해 ID가 새로 매겨진 파일은 대부분 삭제 + 추가로 나올 수 있습니다.</li>
+      <li>오브젝트의 생성 고유값이 없는 파일은 번호만으로 짝짓습니다. 이때 지운 오브젝트의 번호가 재사용됐다면 새 오브젝트가 "수정"으로 보일 수 있습니다.</li>
+      <li>두 파일의 슬라이드 비율이 다르면(예: 4:3과 16:9) 위치 변경이 많이 나올 수 있습니다.</li>
+    </ul>
+    <p>더 궁금한 점은 <a href="faq.html">자주 묻는 질문</a>을 참고하세요.</p>
+  </article>
+
+  <hr>
+
+  <article lang="en">
+    <h2>How to compare two PowerPoint files</h2>
+    <p>In a slide deck it isn't only the text that changes: boxes move, images get swapped and slides are reordered, which makes two versions especially hard to compare by eye. PPT Diff Tracker takes two files and shows, slide by slide, which objects were moved, changed, added or deleted. Files are processed entirely inside your browser and are never sent to a server.</p>
+
+    <h3>1. Add the two files</h3>
+    <p>Open the <a href="./#ppt">PPT Diff Tracker tab on the main page</a>. Drop the <b>before</b> file on the left and the <b>after</b> file on the right, or click a box to pick a file. Press <b>Swap</b> if they are in the wrong order.</p>
+    <p>Supported formats are <code>.pptx</code>, <code>.pptm</code>, <code>.potx</code> and <code>.ppsx</code>. For an old <code>.ppt</code> file, save it as <code>.pptx</code> in PowerPoint first.</p>
+
+    <h3>2. Choose options</h3>
+    <p><b>Ignore case</b> and <b>Ignore whitespace</b> apply when comparing the text inside objects. Then press <b>Compare</b>.</p>
+
+    <h3>3. Read the result</h3>
+    <p>A summary at the top counts slide and object changes. The <b>Slide view</b> shows only the changed slides, as simplified drawings with each object as a box.</p>
+    <div class="sample" aria-label="Example result">
+      <div class="viewport pptview">
+        <svg class="slide" viewBox="0 0 960 300">
+          <g class="ghost"><rect x="60" y="80" width="240" height="120"/></g>
+          <g class="o mod"><rect x="370" y="80" width="240" height="120"/><foreignObject x="370" y="80" width="240" height="120"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:24px">Moved box</div></foreignObject></g>
+          <g class="o add"><rect x="690" y="80" width="210" height="120"/><foreignObject x="690" y="80" width="210" height="120"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:24px">New box</div></foreignObject></g>
+          <line class="trail" x1="180" y1="140" x2="490" y2="140"/><circle class="tip" cx="490" cy="140" r="5"/>
+        </svg>
+      </div>
+    </div>
+    <ul>
+      <li><b>Green</b> objects were added and <b>yellow</b> objects were changed. Deleted objects appear in <b>red</b>.</li>
+      <li>A <b>dashed box</b> is the previous position, with a line leading to the new one.</li>
+      <li>Below each drawing the changes are written out: position and size in cm, and text with removed and inserted words marked.</li>
+      <li>Slides that were added, deleted or reordered are labeled next to their title.</li>
+    </ul>
+    <p>The <b>Change list</b> tab collects every change into a searchable table of slide, object, change, and before/after value. Press <b>Open in new window</b> to see just the result in a larger window.</p>
+
+    <h3>How are objects matched?</h3>
+    <p>PowerPoint files store a unique ID for each object. This tool matches objects by that <b>ID</b>, not by appearance or text. A box whose position and text both changed is still recognized as the same box, while one that was deleted and recreated identically shows as "deleted + added". If you move a whole group, only the group is reported as moved.</p>
+
+    <h3>Limitations</h3>
+    <ul>
+      <li>Formatting such as fonts and colors, chart data, SmartArt content, animations and speaker notes are not compared.</li>
+      <li>Slide drawings are simplified to show positions and don't reproduce the actual design.</li>
+      <li>If another program re-saved a file and assigned new IDs, most objects may show as deleted + added.</li>
+      <li>Files without creation IDs are matched by object number only. If a deleted object's number was reused, the new object may appear as "modified".</li>
+      <li>If the two files use different slide proportions (e.g. 4:3 and 16:9), many position changes may appear.</li>
+    </ul>
+    <p>More questions? See the <a href="faq.html">FAQ</a>.</p>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <a href="privacy.html">개인정보처리방침 · Privacy Policy</a>
+</footer>
+
+</body>
+</html>

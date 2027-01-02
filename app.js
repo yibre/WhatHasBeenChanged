@@ -64,10 +64,12 @@ function startWorker() {
       overlay(false);
       refreshRunButton();
       refreshRunButtonWord();
+      refreshRunButtonPpt();
     } else if (data.type === "result") {
       disarmWatchdog();
       overlay(false);
-      if (data.kind === "word") renderWord(JSON.parse(data.json));
+      if (data.kind === "ppt") renderPpt(JSON.parse(data.json));
+      else if (data.kind === "word") renderWord(JSON.parse(data.json));
       else render(JSON.parse(data.json));
     } else if (data.type === "report") {
       disarmWatchdog();
@@ -80,7 +82,9 @@ function startWorker() {
       disarmWatchdog();
       overlay(false);
       const encrypted = data.message && data.message.match(/ENCRYPTED_FILE:([^\n]+)/);
-      if (data.kind === "word") {
+      if (data.kind === "ppt") {
+        onPptError(data);
+      } else if (data.kind === "word") {
         if (encrypted) failWord("encrypted_file_word", encrypted[1].trim());
         else {
           if (data.stage) setRuntime(t("error_title", data.stage), "error");
@@ -362,6 +366,39 @@ $("#dlJson").addEventListener("click", () => {
   save(new Blob([JSON.stringify(result, null, 2)], { type: "application/json" }), t("filename_json"));
 });
 
+/* ── 결과를 새 창으로 보기 ─────────────────────
+   새 창은 같은 index.html을 #view-종류 로 열고, 이 창(opener)에서 결과를 건네받아 그린다.
+   결과는 두 창 사이에서만 오가고, 새 창은 파이썬 워커를 띄우지 않는다. */
+const VIEW_KIND = (location.hash.match(/^#view-(excel|word|ppt)$/) || [])[1];
+
+function resultJson(kind) {
+  const res = { excel: result, word: wordResult, ppt: pptResult }[kind];
+  return res ? JSON.stringify(res) : null;
+}
+
+document.querySelectorAll(".popout").forEach((btn) =>
+  btn.addEventListener("click", () => {
+    const w = Math.min(1280, screen.availWidth), h = Math.min(960, screen.availHeight);
+    window.open(`${location.pathname}#view-${btn.dataset.kind}`, "_blank", `popup,width=${w},height=${h}`);
+  }));
+
+function startViewer() {
+  let json = null;
+  try { json = window.opener && window.opener.resultJson(VIEW_KIND); } catch (_) { /* 원래 창이 닫혔거나 다른 곳으로 이동함 */ }
+  if (!json) {                       // 건네받을 결과가 없으면 보통 화면으로 연다
+    location.replace(location.pathname);
+    return;
+  }
+  const res = JSON.parse(json);
+  document.body.classList.add("viewer");
+  document.querySelector(`.apptab[data-app="${VIEW_KIND}"]`).click();
+  ({ excel: render, word: renderWord, ppt: renderPpt })[VIEW_KIND](res);
+  const title = `${res.files.a} → ${res.files.b}`;
+  document.title = title;
+  $("#viewerFiles").textContent = title;
+  $("#viewerFiles").hidden = false;
+}
+
 /* ── 언어 전환 ─────────────────────────────── */
 function switchLang(next) {
   lang = next;
@@ -378,23 +415,26 @@ function switchLang(next) {
   }
   if (result) { drawSummary(); drawTabs(); drawGrid(); drawList($("#filter").value.trim().toLowerCase()); }
   onLangSwitchWord();
+  onLangSwitchPpt();
 }
 
 $("#langToggle").addEventListener("change", (e) => switchLang(e.target.value));
 
-/* ── 상단 탭(엑셀/워드) ─────────────────────── */
+/* ── 상단 탭(엑셀/워드/PPT) ─────────────────────── */
 document.querySelectorAll(".apptab").forEach((tab) =>
   tab.addEventListener("click", () => {
     document.querySelectorAll(".apptab").forEach((x) => x.classList.toggle("on", x === tab));
     $("#appExcel").hidden = tab.dataset.app !== "excel";
     $("#appWord").hidden = tab.dataset.app !== "word";
+    $("#appPpt").hidden = tab.dataset.app !== "ppt";
   }));
-// 사용법 페이지에서 index.html#word 로 들어오면 워드 탭을 바로 연다.
-if (location.hash === "#word") document.querySelector('.apptab[data-app="word"]').click();
+// index.html#word, #ppt 로 들어오면 그 탭을 바로 연다.
+if (["#word", "#ppt"].includes(location.hash)) document.querySelector(`.apptab[data-app="${location.hash.slice(1)}"]`).click();
 
 /* ── 시작 ─────────────────────────────────── */
 applyStaticI18n();
 [$("#wellA"), $("#wellB")].forEach(setupWell);
 window.addEventListener("dragover", (e) => e.preventDefault());
 window.addEventListener("drop", (e) => e.preventDefault());
-startWorker();
+if (VIEW_KIND) window.addEventListener("load", startViewer);   // 워드/PPT 스크립트까지 읽힌 뒤에
+else startWorker();

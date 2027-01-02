@@ -15,6 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="i18n.js"></script>
+<script>if (/^#view-/.test(location.hash)) window.goatcounter = { no_onload: true };   // 결과 새 창은 방문으로 세지 않는다</script>
 <script data-goatcounter="https://whathaschanged.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5276190774553368"
@@ -36,9 +37,11 @@
 <nav class="apptabs" aria-label="도구 선택">
   <button type="button" class="apptab on" data-app="excel" data-i18n="apptab_excel">Excel Diff Tracker</button>
   <button type="button" class="apptab" data-app="word" data-i18n="apptab_word">Word Diff Tracker</button>
+  <button type="button" class="apptab" data-app="ppt" data-i18n="apptab_ppt">PPT Diff Tracker</button>
 </nav>
 
 <main>
+<p class="viewer-files" id="viewerFiles" hidden></p>
 <section class="app" id="appExcel">
   <!-- 파일 두 개 -->
   <section class="stage" aria-label="비교할 파일 선택" data-i18n-aria="aria_pick_files">
@@ -119,6 +122,7 @@
       </div>
       <div class="spacer"></div>
       <input type="search" id="filter" placeholder="값으로 찾기" hidden data-i18n-placeholder="filter_placeholder">
+      <button type="button" class="ghost popout" data-kind="excel" data-i18n="btn_popout">새 창으로 보기</button>
       <button type="button" id="dlReport" class="ghost" data-i18n="btn_report">엑셀 리포트 저장</button>
       <button type="button" id="dlJson" class="ghost" data-i18n="btn_json">JSON 저장</button>
     </div>
@@ -195,6 +199,7 @@
       </div>
       <div class="spacer"></div>
       <input type="search" id="filterWord" placeholder="값으로 찾기" hidden data-i18n-placeholder="filter_placeholder">
+      <button type="button" class="ghost popout" data-kind="word" data-i18n="btn_popout">새 창으로 보기</button>
       <button type="button" id="dlJsonWord" class="ghost" data-i18n="btn_json">JSON 저장</button>
     </div>
 
@@ -209,22 +214,102 @@
   </section>
 </section>
 
+<section class="app" id="appPpt" hidden>
+  <!-- 파일 두 개 -->
+  <section class="stage" aria-label="비교할 파일 선택" data-i18n-aria="aria_pick_files">
+    <div class="well" id="wellPptA" data-side="a" tabindex="0" role="button" aria-label="이전 버전 파일 선택" data-i18n-aria="aria_pick_a">
+      <span class="well-role" data-i18n="well_a_role">이전 버전</span>
+      <span class="well-name" data-i18n="well_placeholder">파일을 끌어다 놓거나 눌러서 선택</span>
+      <span class="well-meta"></span>
+      <input type="file" accept=".pptx,.pptm,.potx,.ppsx" hidden>
+    </div>
+
+    <div class="gutter">
+      <svg viewBox="0 0 24 48" aria-hidden="true"><path d="M4 24h14M13 18l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <button type="button" id="swapPpt" class="ghost" title="두 파일 위치 바꾸기" data-i18n="btn_swap" data-i18n-title="aria_swap">위치 바꾸기</button>
+    </div>
+
+    <div class="well" id="wellPptB" data-side="b" tabindex="0" role="button" aria-label="이후 버전 파일 선택" data-i18n-aria="aria_pick_b">
+      <span class="well-role" data-i18n="well_b_role">이후 버전</span>
+      <span class="well-name" data-i18n="well_placeholder">파일을 끌어다 놓거나 눌러서 선택</span>
+      <span class="well-meta"></span>
+      <input type="file" accept=".pptx,.pptm,.potx,.ppsx" hidden>
+    </div>
+  </section>
+
+  <!-- 옵션 -->
+  <section class="controls">
+    <div class="opts">
+      <label class="check"><input type="checkbox" id="optCasePpt"> <span data-i18n="chk_ignore_case">대소문자 무시</span></label>
+      <label class="check"><input type="checkbox" id="optSpacePpt"> <span data-i18n="chk_ignore_space">공백 무시</span></label>
+    </div>
+    <button type="button" id="runPpt" class="primary" disabled data-i18n="btn_run">변경점 비교</button>
+  </section>
+
+  <p class="note" id="hintPpt" data-i18n="hint_default">파일은 이 브라우저 안에서만 열리고, 어디로도 전송되지 않습니다. 방문 수 집계와 광고 표시를 위해 쿠키 등이 사용될 수 있습니다.</p>
+
+  <!-- 예시 -->
+  <section class="sample" id="samplePpt" aria-hidden="true">
+    <p class="sample-label" data-i18n="sample_label">예시 결과 — 파일을 넣으면 이 자리에 실제 비교 결과가 나타납니다</p>
+    <div class="summary">
+      <div class="stat add"><b>1</b><span data-i18n="sum_obj_add">오브젝트 추가</span></div>
+      <div class="stat mod"><b>1</b><span data-i18n="sum_obj_move">위치·크기 변경</span></div>
+    </div>
+    <div class="viewport pptview">
+      <svg class="slide" viewBox="0 0 960 360">
+        <g class="o same"><rect x="60" y="40" width="520" height="60"/></g>
+        <g class="o mod"><rect x="380" y="170" width="220" height="110"/></g>
+        <g class="o add"><rect x="690" y="170" width="200" height="110"/></g>
+        <g class="ghost"><rect x="60" y="170" width="220" height="110"/></g>
+        <line class="trail" x1="170" y1="225" x2="490" y2="225"/><circle class="tip" cx="490" cy="225" r="5"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 결과 -->
+  <section id="resultPpt" hidden>
+    <div class="summary" id="summaryPpt"></div>
+
+    <div class="toolbar">
+      <div class="tabs" role="tablist" aria-label="결과 보기 방식" data-i18n-aria="result_view_aria">
+        <button type="button" class="tab on" data-view="slides" data-target="pptSlideWrap" role="tab" data-i18n="tab_slides">슬라이드 보기</button>
+        <button type="button" class="tab" data-view="list" data-target="pptListWrap" role="tab" data-i18n="tab_list">변경 목록</button>
+      </div>
+      <div class="spacer"></div>
+      <input type="search" id="filterPpt" placeholder="값으로 찾기" hidden data-i18n-placeholder="filter_placeholder">
+      <button type="button" class="ghost popout" data-kind="ppt" data-i18n="btn_popout">새 창으로 보기</button>
+    </div>
+
+    <div class="legend">
+      <span class="k add" data-i18n="legend_add">추가</span>
+      <span class="k del" data-i18n="legend_del">삭제</span>
+      <span class="k mod" data-i18n="legend_mod">수정</span>
+      <span class="k was" data-i18n="ppt_legend_old">이전 위치</span>
+    </div>
+
+    <div class="viewport pptview" id="pptSlideWrap"></div>
+    <div class="viewport" id="pptListWrap" hidden></div>
+  </section>
+</section>
+
 <!-- 소개 글 (엑셀/워드 탭 어디서나 보임) -->
 <section class="intro">
   <h2 data-i18n="intro_title">두 파일에서 무엇이 바뀌었는지, 브라우저에서 바로</h2>
-  <p data-i18n="intro_what">엑셀 변경점 추적기는 같은 문서의 두 버전을 넣으면 추가·삭제·수정된 곳을 색으로 표시해 주는 무료 도구입니다. 엑셀 파일은 시트·열·행·셀 단위로, 워드 문서는 문단과 단어 단위로 비교합니다. 설치나 회원가입 없이 브라우저만 있으면 됩니다.</p>
+  <p data-i18n="intro_what">엑셀 변경점 추적기는 같은 문서의 두 버전을 넣으면 추가·삭제·수정된 곳을 색으로 표시해 주는 무료 도구입니다. 엑셀 파일은 시트·열·행·셀 단위로, 워드 문서는 문단과 단어 단위로, 파워포인트는 슬라이드와 오브젝트 단위로 비교합니다. 설치나 회원가입 없이 브라우저만 있으면 됩니다.</p>
   <h3 data-i18n="intro_how_title">파일이 서버로 가지 않는 이유</h3>
   <p data-i18n="intro_how">비교는 전부 여러분의 브라우저 안에서 일어납니다. WebAssembly로 동작하는 파이썬(Pyodide)이 브라우저 안의 백그라운드 작업으로 파일을 읽고 비교한 뒤, 결과만 화면에 그립니다. 이 사이트에는 파일을 받는 서버가 없으므로 계약서, 명단, 사내 자료처럼 민감한 파일도 안심하고 비교할 수 있습니다.</p>
   <h3 data-i18n="intro_detect_title">무엇을 찾아 주나요</h3>
   <ul>
     <li data-i18n="intro_detect_excel">엑셀: 시트 추가·삭제, 열 추가·삭제·이동, 행 추가·삭제·수정, 셀 값 변경. 행과 열을 위치가 아니라 내용으로 짝짓기 때문에, 중간에 행을 끼워 넣어도 그 한 줄만 추가로 잡힙니다. 계산된 값과 수식 중 무엇을 기준으로 비교할지 고를 수 있습니다.</li>
     <li data-i18n="intro_detect_word">워드: 문단 추가·삭제·수정과, 수정된 문단 안에서 지워지고 새로 들어간 단어. 표는 행 단위로 비교합니다.</li>
+    <li data-i18n="intro_detect_ppt">파워포인트: 슬라이드 추가·삭제·순서 이동, 오브젝트 추가·삭제, 위치·크기·회전 변경, 텍스트 변경, 그림 교체. 오브젝트는 고유 ID로 짝짓기 때문에, 지우고 똑같이 다시 만든 것도 새 오브젝트로 구분합니다.</li>
   </ul>
   <h3 data-i18n="intro_when_title">이럴 때 쓰세요</h3>
   <p data-i18n="intro_when">거래처가 보낸 수정 견적서에서 바뀐 금액을 찾을 때, 변경 표시 없이 돌아온 계약서나 논문 교정본을 검토할 때, 지난달과 이번 달 명단에서 들어오고 빠진 사람을 확인할 때, 데이터를 정리한 뒤 의도한 셀만 바뀌었는지 검증할 때 유용합니다.</p>
   <p class="intro-links">
     <a href="excel-guide.html" data-i18n="footer_excel_guide">엑셀 사용법</a>
     <a href="word-guide.html" data-i18n="footer_word_guide">워드 사용법</a>
+    <a href="ppt-guide.html" data-i18n="footer_ppt_guide">PPT 사용법</a>
     <a href="cases.html" data-i18n="footer_cases">활용 사례</a>
     <a href="faq.html" data-i18n="footer_faq">자주 묻는 질문</a>
   </p>
@@ -234,6 +319,7 @@
 <footer class="site-foot">
   <a href="excel-guide.html" data-i18n="footer_excel_guide">엑셀 사용법</a>
   <a href="word-guide.html" data-i18n="footer_word_guide">워드 사용법</a>
+  <a href="ppt-guide.html" data-i18n="footer_ppt_guide">PPT 사용법</a>
   <a href="cases.html" data-i18n="footer_cases">활용 사례</a>
   <a href="faq.html" data-i18n="footer_faq">자주 묻는 질문</a>
   <a href="about.html" data-i18n="footer_about">소개</a>
@@ -249,5 +335,6 @@
 
 <script src="app.js"></script>
 <script src="app_word.js"></script>
+<script src="app_ppt.js"></script>
 </body>
 </html>

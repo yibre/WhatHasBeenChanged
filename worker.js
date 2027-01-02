@@ -10,6 +10,7 @@ const CDN = "pyodide/";
 let pyodide = null;
 let engine = null;
 let wordEngine = null;
+let pptEngine = null;
 
 const say = (stageKey) => {
   console.log("[엑셀 diff]", stageKey);
@@ -94,6 +95,7 @@ async function boot() {
 
     engine = await load("diff_engine.py", "diff_engine");
     wordEngine = await load("diff_engine_word.py", "diff_engine_word");
+    pptEngine = await load("diff_engine_ppt.py", "diff_engine_ppt");   // 워드 엔진의 함수를 쓰므로 그 뒤에 올린다
   });
 
   postMessage({ type: "ready", version: String(pyodide.version) });
@@ -110,7 +112,7 @@ onmessage = async (ev) => {
       else engine && engine.reset();
     } else if (type === "compare") {
       const { a, b, nameA, nameB, options } = ev.data;
-      const eng = kind === "word" ? wordEngine : engine;
+      const eng = kind === "ppt" ? pptEngine : kind === "word" ? wordEngine : engine;
       const json = eng.compare(a, b, JSON.stringify(options), nameA, nameB);
       postMessage({ type: "result", id, kind, json: String(json) });
     } else if (type === "report") {

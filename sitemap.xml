@@ -16,6 +16,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://whathaschanged.net/ppt-guide.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://whathaschanged.net/faq.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
